@@ -4,7 +4,7 @@
 const lyrics = ([text]: TemplateStringsArray): string[] =>
   text.slice(1, -1).split('\n');
 
-export default [
+const chantData = [
   {
     title: '60초',
     is_fanchat: true,
@@ -1589,3 +1589,5 @@ export default [
     releaseDate: '2026-12-11',
   },
 ];
+
+export default chantData;
