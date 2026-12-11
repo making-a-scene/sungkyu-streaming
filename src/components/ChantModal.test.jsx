@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
 import SongChantModal from './SongChantModal';
 import ChantModal from './ChantModal';
-import chantData from '../data/sungkyu-chant.json';
+import chantData from '../data/sungkyu-chant';
 
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => { cleanup(); jest.useRealTimers(); });
@@ -27,7 +27,13 @@ test.each(['60초', 'Shine', 'Small Talk'])('%s uses the existing chant data and
 });
 
 test('the legend and lyric markers use the same three colors', () => {
-  const item = { ...chantData[0], chant: ['가사 <<따라 부르기>> [[구호]] {{떼창}}'] };
+  const item = { ...chantData[0], chant: [
+    '가사 <<따라 부르기>> [[구호]] {{떼창}}',
+    '<<노란 줄',
+    '[[파란 줄',
+    '{{초록 줄',
+    '다음 줄',
+  ] };
   const { container } = render(<ChantModal item={item} onClose={jest.fn()} />);
 
   expect(screen.getByText('노래 가사 같이 부르기').className).toBe('chant-yellow');
@@ -36,4 +42,9 @@ test('the legend and lyric markers use the same three colors', () => {
   expect(container.querySelector('.chant-line .chant-yellow').textContent).toBe('따라 부르기');
   expect(container.querySelector('.chant-line .chant-blue').textContent).toBe('구호');
   expect(container.querySelector('.chant-line .chant-green').textContent).toBe('떼창');
+  const lines = container.querySelectorAll('.chant-line');
+  expect(lines[1].querySelector('.chant-yellow').textContent).toBe('노란 줄');
+  expect(lines[2].querySelector('.chant-blue').textContent).toBe('파란 줄');
+  expect(lines[3].querySelector('.chant-green').textContent).toBe('초록 줄');
+  expect(lines[4].firstElementChild.className).toBe('');
 });

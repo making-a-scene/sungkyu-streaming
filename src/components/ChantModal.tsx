@@ -49,23 +49,14 @@ const parseChant = (chant: ChantItem['chant']) => {
       }
 
       const endIndex = remaining.indexOf(marker.end, nextMarkerStart + 2);
-
-      if (endIndex === -1) {
-        parts.push(
-          <span key={`${lineIndex}-${keyCounter++}`}>
-            {remaining.substring(nextMarkerStart)}
-          </span>,
-        );
-        break;
-      }
-
-      const coloredText = remaining.substring(nextMarkerStart + 2, endIndex);
+      const coloredText = remaining.slice(nextMarkerStart + 2, endIndex === -1 ? undefined : endIndex);
       parts.push(
         <span key={`${lineIndex}-${keyCounter++}`} className={marker.className}>
           {coloredText}
         </span>,
       );
 
+      if (endIndex === -1) break;
       remaining = remaining.substring(endIndex + 2);
     }
 
