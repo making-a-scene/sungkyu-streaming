@@ -149,7 +149,7 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
               </button>
             </div>
             <div className="cheering-modal-content">
-              <div className="cheering-modal-info-box">
+              <div className="cheering-modal-info-box cheering-modal-info-box-desktop">
                 <span className="chant-yellow">
                   <span className="cheering-modal-heart" aria-hidden="true" /> 노래 가사 같이 부르기
                 </span>
@@ -159,6 +159,13 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
                 <span className="chant-green">
                   <span className="cheering-modal-heart" aria-hidden="true" />{' '}
                   {artist === 'sungkyu' ? '성규의 리드에 맞춰 떼창' : '멤버의 리드에 맞춰 떼창'}
+                </span>
+              </div>
+              <div className="cheering-modal-info-box cheering-modal-info-box-mobile">
+                <span className="chant-yellow">가사 같이 부르기</span>
+                <span className="chant-blue">크게 외치기</span>
+                <span className="chant-green">
+                  {artist === 'sungkyu' ? '성규 리드에 맞춰 떼창' : '멤버 리드에 맞춰 떼창'}
                 </span>
               </div>
               {item.youtube_url && (
