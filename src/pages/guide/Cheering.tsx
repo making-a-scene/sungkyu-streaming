@@ -107,6 +107,7 @@ const Cheering: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<ChantItem | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const previousViewMode = useRef(viewMode);
   const previousPositions = useRef<Map<Element, DOMRect> | null>(null);
 
   useEffect(() => {
@@ -126,12 +127,26 @@ const Cheering: React.FC = () => {
   };
 
   useLayoutEffect(() => {
+    const results = resultsRef.current;
+    const viewChanged = previousViewMode.current !== viewMode;
     const positions = previousPositions.current;
+    previousViewMode.current = viewMode;
     previousPositions.current = null;
-    if (!positions || !resultsRef.current) return;
+
+    if (!results?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    if (viewChanged) {
+      const animation = results.animate(
+        [{ opacity: 0.55, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 200, easing: 'ease-out' },
+      );
+      return () => animation.cancel();
+    }
+
+    if (!positions) return;
 
     const options = { duration: 220, easing: 'ease-out' };
-    const animations = Array.from(resultsRef.current.children, (card) => {
+    const animations = Array.from(results.children, (card) => {
       const previous = positions.get(card);
       if (!previous) return card.animate([{ opacity: 0 }, { opacity: 1 }], options);
 
@@ -144,7 +159,7 @@ const Cheering: React.FC = () => {
     });
 
     return () => animations.forEach((animation) => animation?.cancel());
-  }, [fanchatOnly]);
+  }, [fanchatOnly, viewMode]);
 
   const activeChantData =
     artist === 'sungkyu'
