@@ -17,7 +17,12 @@ const getYoutubeEmbedUrl = (url: string): string => {
   return url;
 };
 
-// Parse chant text with color markers
+const chantMarkers: Record<string, { end: string; className: string }> = {
+  '<<': { end: '>>', className: 'chant-yellow' },
+  '[[': { end: ']]', className: 'chant-blue' },
+  '{{': { end: '}}', className: 'chant-green' },
+};
+
 const parseChant = (chant: ChantItem['chant']) => {
   const lines = typeof chant === 'string' ? chant.split('\n') : chant;
   return lines.map((line, lineIndex) => {
@@ -26,36 +31,14 @@ const parseChant = (chant: ChantItem['chant']) => {
     let keyCounter = 0;
 
     while (remaining.length > 0) {
-      const blueStart = remaining.indexOf('[[');
-      const yellowStart = remaining.indexOf('<<');
-
-      if (blueStart === -1 && yellowStart === -1) {
-        if (remaining) {
-          parts.push(
-            <span key={`${lineIndex}-${keyCounter++}`}>{remaining}</span>,
-          );
-        }
+      const opening = /<<|\[\[|\{\{/.exec(remaining);
+      if (!opening) {
+        parts.push(<span key={`${lineIndex}-${keyCounter++}`}>{remaining}</span>);
         break;
       }
 
-      let nextMarkerStart: number;
-      let isBlue: boolean;
-
-      if (blueStart === -1) {
-        nextMarkerStart = yellowStart;
-        isBlue = false;
-      } else if (yellowStart === -1) {
-        nextMarkerStart = blueStart;
-        isBlue = true;
-      } else {
-        if (blueStart < yellowStart) {
-          nextMarkerStart = blueStart;
-          isBlue = true;
-        } else {
-          nextMarkerStart = yellowStart;
-          isBlue = false;
-        }
-      }
+      const nextMarkerStart = opening.index;
+      const marker = chantMarkers[opening[0]];
 
       if (nextMarkerStart > 0) {
         parts.push(
@@ -65,8 +48,7 @@ const parseChant = (chant: ChantItem['chant']) => {
         );
       }
 
-      const endMarker = isBlue ? ']]' : '>>';
-      const endIndex = remaining.indexOf(endMarker, nextMarkerStart + 2);
+      const endIndex = remaining.indexOf(marker.end, nextMarkerStart + 2);
 
       if (endIndex === -1) {
         parts.push(
@@ -78,9 +60,8 @@ const parseChant = (chant: ChantItem['chant']) => {
       }
 
       const coloredText = remaining.substring(nextMarkerStart + 2, endIndex);
-      const colorClass = isBlue ? 'chant-blue' : 'chant-yellow';
       parts.push(
-        <span key={`${lineIndex}-${keyCounter++}`} className={colorClass}>
+        <span key={`${lineIndex}-${keyCounter++}`} className={marker.className}>
           {coloredText}
         </span>,
       );
@@ -96,7 +77,11 @@ const parseChant = (chant: ChantItem['chant']) => {
   });
 };
 
-const ChantModal = ({ item, onClose }: { item: ChantItem; onClose: () => void }) => {
+const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
+  item: ChantItem;
+  onClose: () => void;
+  artist?: 'sungkyu' | 'infinite';
+}) => {
   const [isClosing, setIsClosing] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -174,10 +159,16 @@ const ChantModal = ({ item, onClose }: { item: ChantItem; onClose: () => void })
             </div>
             <div className="cheering-modal-content">
               <div className="cheering-modal-info-box">
-                <span className="info-text-yellow">노란색</span>
-                <span className="info-text">은 노래 가사를 같이, </span>
-                <span className="info-text-blue">파란색</span>
-                <span className="info-text">은 응원법만 크게 외치기</span>
+                <span className="chant-yellow">
+                  <span className="cheering-modal-heart" aria-hidden="true" /> 노래 가사 같이 부르기
+                </span>
+                <span className="chant-blue">
+                  <span className="cheering-modal-heart" aria-hidden="true" /> 응원법 크게 외치기
+                </span>
+                <span className="chant-green">
+                  <span className="cheering-modal-heart" aria-hidden="true" />{' '}
+                  {artist === 'sungkyu' ? '성규의 리드에 맞춰 떼창' : '멤버의 리드에 맞춰 떼창'}
+                </span>
               </div>
               {item.youtube_url && (
                 <div className="cheering-modal-youtube">

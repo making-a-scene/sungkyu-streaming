@@ -283,7 +283,7 @@ const Cheering: React.FC = () => {
       </main>
       <Footer />
 
-      {selectedItem && <ChantModal item={selectedItem} onClose={handleCloseModal} />}
+      {selectedItem && <ChantModal item={selectedItem} onClose={handleCloseModal} artist={artist} />}
     </div>
   );
 };

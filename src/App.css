@@ -2163,22 +2163,6 @@ html, body {
     line-height: 22px;
 }
 
-.info-text-yellow {
-    color: #F1D217;
-    font-family: Pretendard;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 22px;
-}
-
-.info-text-blue {
-    color: #50A0FF;
-    font-family: Pretendard;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 22px;
-}
-
 .cheering-detail-lyrics {
     padding-bottom: 60px;
 }
@@ -2200,6 +2184,11 @@ html, body {
 
 .chant-blue {
     color: #50A0FF;
+    font-family: Pretendard;
+}
+
+.chant-green {
+    color: #00D43C;
     font-family: Pretendard;
 }
 
@@ -2406,18 +2395,40 @@ html, body {
 }
 
 .cheering-modal-info-box {
+    display: flex;
+    flex-shrink: 0;
+    align-self: stretch;
+    align-items: center;
+    max-width: 100%;
+    box-sizing: border-box;
     background: #2E2E2E;
-    border-radius: 8px;
-    padding: 8px 16px;
+    border-radius: 999px;
+    padding: 10px clamp(6px, 2vw, 10px);
     margin-bottom: 16px;
+    font-size: clamp(11px, 2.7vw, 13px);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
 }
 
-.cheering-modal-info-box .info-text {
-    color: #696969;
-    font-family: Pretendard;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 22px;
+.cheering-modal-info-box > span {
+    flex: 1 1 auto;
+    padding-inline: clamp(6px, 2vw, 12px);
+}
+
+.cheering-modal-info-box > span + span {
+    border-inline-start: 1px solid #343434;
+}
+
+.cheering-modal-heart {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: -0.2em;
+    background-color: currentColor;
+    -webkit-mask: url('./assets/chant-heart.svg') center / contain no-repeat;
+    mask: url('./assets/chant-heart.svg') center / contain no-repeat;
 }
 
 .cheering-modal-youtube {
