@@ -1,4 +1,4 @@
-import chantData from '../data/sungkyu-chant.json';
+import chantData from '../data/sungkyu-chant';
 import ChantModal from './ChantModal';
 
 const SongChantModal = ({ title, onClose }: { title: string; onClose: () => void }) => {

@@ -7,7 +7,7 @@ import Footer from '../../components/Footer';
 import ChantModal, { ChantItem } from '../../components/ChantModal';
 import GuideMenu from '../../components/GuideMenu';
 import { usePreventZoom } from '../../hooks/usePreventZoom';
-import chantData from '../../data/sungkyu-chant.json';
+import chantData from '../../data/sungkyu-chant';
 import infiniteChantData from '../../data/infinite-chant.json';
 
 type FilterType = 'all' | 'fanchat' | 'chorus' | 'mujip5';
@@ -20,27 +20,30 @@ type SortOrder = 'asc' | 'desc';
 
 
 const albumCovers: { [key: string]: string } = {
-  'Over It': '/album-otm.png',
-  Dreaming: '/album-otm.png',
-  '모범답안 (Answer)': '/album-otm.png',
   '60초': '/album-another-me.png',
-  Shine: '/album-another-me.png',
-  Kontrol: '/album-27.png',
-  답가: '/album-27.png',
+  'Shine': '/album-another-me.png',
+  '너여야만 해': '/album-27.png',
+  'Kontrol': '/album-27.png',
+  'Daydream': '/album-27.png',
+  '답가': '/album-27.png',
+  '머물러줘': '/album-10stories.png',
   'True Love': '/album-10stories.png',
-  끌림: '/album-10stories.png',
-  "I'm Cold": '/album-inside-me.png',
+  '끌림': '/album-10stories.png',
+  'Sentimental': '/album-10stories.png',
   "DIVIN'": '/album-inside-me.png',
-  Climax: '/album-inside-me.png',
-  HUSH: '/album-hush.png',
-  You: '/album-hush.png',
+  'Climax': '/album-inside-me.png',
+  'HUSH': '/album-hush.png',
+  'You': '/album-hush.png',
   '나의 하루': '/album-hush.png',
-  Savior: '/album-project-s.png',
-  안개: '/album-project-s.png',
   'Ready To Go': '/album-ready-to-go.png',
+  'Savior': '/album-project-s.png',
+  '안개': '/album-project-s.png',
   '꼭 (Like a dream)': '/album-like-a-dream.png',
   'Small Talk': '/album-small-talk.png',
   'It Will Be': '/album-small-talk.png',
+  'Go Again': '/album-small-talk.png',
+  '모범답안 (Answer)': '/album-otm.png',
+
   '다시 돌아와': '/infinite/infinite-album-first-invasion.jpg',
   "She's Back": '/infinite/infinite-album-first-invasion.jpg',
   'BTD (Before The Dawn)': '/infinite/infinite-album-evolution.jpg',
@@ -108,7 +111,8 @@ const Cheering: React.FC = () => {
       const aliasMatch = item.aliases.some((alias) =>
         normalizeText(alias).includes(normalizedQuery),
       );
-      const chantMatch = normalizeText(item.chant).includes(normalizedQuery);
+      const chantText = typeof item.chant === 'string' ? item.chant : item.chant.join('\n');
+      const chantMatch = normalizeText(chantText).includes(normalizedQuery);
 
       if (!titleMatch && !aliasMatch && !chantMatch) return false;
     }
@@ -282,7 +286,7 @@ const Cheering: React.FC = () => {
       </main>
       <Footer />
 
-      {selectedItem && <ChantModal item={selectedItem} onClose={handleCloseModal} />}
+      {selectedItem && <ChantModal item={selectedItem} onClose={handleCloseModal} artist={artist} />}
     </div>
   );
 };
