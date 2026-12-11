@@ -108,7 +108,8 @@ const Cheering: React.FC = () => {
       const aliasMatch = item.aliases.some((alias) =>
         normalizeText(alias).includes(normalizedQuery),
       );
-      const chantMatch = normalizeText(item.chant).includes(normalizedQuery);
+      const chantText = typeof item.chant === 'string' ? item.chant : item.chant.join('\n');
+      const chantMatch = normalizeText(chantText).includes(normalizedQuery);
 
       if (!titleMatch && !aliasMatch && !chantMatch) return false;
     }

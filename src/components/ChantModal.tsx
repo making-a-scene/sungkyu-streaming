@@ -6,7 +6,7 @@ export type ChantItem = {
   releaseDate: string;
   is_fanchat: boolean;
   aliases: string[];
-  chant: string;
+  chant: string | string[];
   tag?: string;
   youtube_url?: string;
 };
@@ -18,8 +18,8 @@ const getYoutubeEmbedUrl = (url: string): string => {
 };
 
 // Parse chant text with color markers
-const parseChant = (text: string) => {
-  const lines = text.split('\n');
+const parseChant = (chant: ChantItem['chant']) => {
+  const lines = typeof chant === 'string' ? chant.split('\n') : chant;
   return lines.map((line, lineIndex) => {
     const parts: React.ReactNode[] = [];
     let remaining = line;

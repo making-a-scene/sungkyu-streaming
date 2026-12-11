@@ -12,7 +12,7 @@ test.each(['60초', 'Shine', 'Small Talk'])('%s uses the existing chant data and
   const { container, unmount } = render(<SongChantModal title={title} onClose={onClose} />);
   expect(screen.getByRole('dialog', { name: `${title} 가사·응원법` })).toBeTruthy();
   expect(document.body.style.overflow).toBe('hidden');
-  expect(container.querySelectorAll('.chant-line').length).toBe(item.chant.split('\n').length);
+  expect(container.querySelectorAll('.chant-line').length).toBe(item.chant.length);
   if (item.youtube_url) expect(container.querySelector('iframe').title).toBe(title);
   const dialog = screen.getByRole('dialog');
   fireEvent.click(dialog);
