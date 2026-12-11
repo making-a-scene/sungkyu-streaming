@@ -6,6 +6,7 @@ export type ChantItem = {
   title: string;
   releaseDate: string;
   is_fanchat: boolean;
+  is_chorus?: boolean;
   aliases: string[];
   chant: string | string[];
   tag?: string;
@@ -126,14 +127,9 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
                 <span className="cheering-modal-title">
                   {item.title}
                 </span>
-                {item.tag && (
-                  <span className="cheering-song-tag">{item.tag}</span>
+                {item.is_fanchat && (
+                  <span className="cheering-modal-badge fanchat">응원법</span>
                 )}
-                <span
-                  className={`cheering-modal-badge ${item.is_fanchat ? 'fanchat' : 'chorus'}`}
-                >
-                  {item.is_fanchat ? '응원법' : '떼창곡'}
-                </span>
               </div>
               <button
                 type="button"

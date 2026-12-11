@@ -26,6 +26,17 @@ test.each(['60초', 'Shine', 'Small Talk'])('%s uses the existing chant data and
   expect(document.body.style.overflow).toBe('');
 });
 
+test.each([
+  [true, ['응원법']],
+  [false, []],
+])('only displays the fanchant badge when is_fanchat=%s', (is_fanchat, labels) => {
+  const item = { ...chantData[0], is_fanchat, is_chorus: true, tag: '무집5' };
+  const { container } = render(<ChantModal item={item} onClose={jest.fn()} />);
+  const badges = container.querySelectorAll('.cheering-modal-badge');
+
+  expect(Array.from(badges, badge => badge.textContent)).toEqual(labels);
+});
+
 test('the legend and lyric markers use the same three colors', () => {
   const item = { ...chantData[0], chant: [
     '가사 <<따라 부르기>> [[구호]] {{떼창}}',

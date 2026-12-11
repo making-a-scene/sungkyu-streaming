@@ -8,6 +8,7 @@ const chantData = [
   {
     title: '60초',
     is_fanchat: true,
+    is_chorus: true,
     aliases: ['60초', '육십초'],
     chant: lyrics`
     종종 걸어오다 멈춰

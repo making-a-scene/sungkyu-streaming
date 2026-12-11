@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-// import { useNavigate } from 'react-router-dom';
 import '../../App.css';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
@@ -11,7 +10,6 @@ import chantData from '../../data/sungkyu-chant';
 import infiniteChantData from '../../data/infinite-chant.json';
 import { getYoutubeVideoId } from '../../utils/youtube';
 
-type FilterType = 'all' | 'fanchat' | 'chorus' | 'mujip5';
 type ArtistType = 'sungkyu' | 'infinite';
 type ViewMode = 'list' | 'thumbnail';
 
@@ -93,10 +91,7 @@ const ChantThumbnail = ({ item }: { item: ChantItem }) => {
         )}
       </span>
       <span className="cheering-item-title">{item.title}</span>
-      <span className="cheering-thumbnail-details">
-        {item.is_fanchat ? '응원법' : '떼창곡'}
-        {item.tag && <span className="cheering-song-tag">{item.tag}</span>}
-      </span>
+      {item.is_fanchat && <span className="cheering-thumbnail-details">응원법</span>}
     </>
   );
 };
@@ -104,20 +99,52 @@ const ChantThumbnail = ({ item }: { item: ChantItem }) => {
 const Cheering: React.FC = () => {
   usePreventZoom();
 
-  // const navigate = useNavigate();
   const { artist: artistParam } = useParams();
   const initialArtist: ArtistType = artistParam === 'infinite' ? 'infinite' : 'sungkyu';
-  const [filter, setFilter] = useState<FilterType>('all');
+  const [fanchatOnly, setFanchatOnly] = useState(false);
   const [artist, setArtist] = useState<ArtistType>(initialArtist);
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<ChantItem | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const previousPositions = useRef<Map<Element, DOMRect> | null>(null);
 
   useEffect(() => {
     const nextArtist: ArtistType = artistParam === 'infinite' ? 'infinite' : 'sungkyu';
     setArtist(nextArtist);
-    setFilter('all');
+    setFanchatOnly(false);
   }, [artistParam]);
+
+  const handleFanchatFilterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const results = resultsRef.current;
+    if (results?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      previousPositions.current = new Map(
+        Array.from(results.children, (card) => [card, card.getBoundingClientRect()]),
+      );
+    }
+    setFanchatOnly(event.target.checked);
+  };
+
+  useLayoutEffect(() => {
+    const positions = previousPositions.current;
+    previousPositions.current = null;
+    if (!positions || !resultsRef.current) return;
+
+    const options = { duration: 220, easing: 'ease-out' };
+    const animations = Array.from(resultsRef.current.children, (card) => {
+      const previous = positions.get(card);
+      if (!previous) return card.animate([{ opacity: 0 }, { opacity: 1 }], options);
+
+      const current = card.getBoundingClientRect();
+      const x = previous.left - current.left;
+      const y = previous.top - current.top;
+      if (x === 0 && y === 0) return null;
+
+      return card.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], options);
+    });
+
+    return () => animations.forEach((animation) => animation?.cancel());
+  }, [fanchatOnly]);
 
   const activeChantData =
     artist === 'sungkyu'
@@ -125,10 +152,7 @@ const Cheering: React.FC = () => {
       : (infiniteChantData as ChantItem[]);
 
   const filteredData = activeChantData.filter((item) => {
-    // Filter by type
-    if (filter === 'fanchat' && !item.is_fanchat) return false;
-    if (filter === 'chorus' && item.is_fanchat) return false;
-    if (filter === 'mujip5' && item.tag !== '무집5') return false;
+    if (fanchatOnly && !item.is_fanchat) return false;
 
     // Filter by search query
     if (searchQuery.trim()) {
@@ -156,11 +180,6 @@ const Cheering: React.FC = () => {
   const handleItemClick = (item: ChantItem) => setSelectedItem(item);
   const handleCloseModal = () => setSelectedItem(null);
 
-  // const handleArtistToggle = () => {
-  //   const nextArtist = artist === 'sungkyu' ? 'infinite' : 'sungkyu';
-  //   navigate(`/guide/cheering/${nextArtist}`);
-  // };
-
   return (
     <div className="app">
       <Header />
@@ -182,38 +201,14 @@ const Cheering: React.FC = () => {
             />
           </div>
           <div className="cheering-filter-row">
-            <div className="cheering-filter-tabs">
-              <button
-                className={`cheering-filter-tab ${filter === 'all' ? 'active' : ''}`}
-                onClick={() => setFilter('all')}
-              >
-                전체
-              </button>
-              <button
-                className={`cheering-filter-tab ${filter === 'fanchat' ? 'active' : ''}`}
-                onClick={() => setFilter('fanchat')}
-              >
-                응원법
-              </button>
-              {artist === 'sungkyu' && (
-                <>
-                  <button
-                    className={`cheering-filter-tab ${filter === 'chorus' ? 'active' : ''}`}
-                    onClick={() => setFilter('chorus')}
-                  >
-                    떼창곡
-                  </button>
-                </>
-              )}
-              {artist === 'infinite' && (
-                <button
-                  className={`cheering-filter-tab ${filter === 'mujip5' ? 'active' : ''}`}
-                  onClick={() => setFilter('mujip5')}
-                >
-                  무집5
-                </button>
-              )}
-            </div>
+            <label className="cheering-fanchat-filter">
+              <input
+                type="checkbox"
+                checked={fanchatOnly}
+                onChange={handleFanchatFilterChange}
+              />
+              <span>응원법이 있는 곡만 보기</span>
+            </label>
             <div className="cheering-view-toggle" data-view={viewMode} role="group" aria-label="응원법 보기 방식">
               <button
                 type="button"
@@ -239,26 +234,9 @@ const Cheering: React.FC = () => {
                 </svg>
               </button>
             </div>
-            {/* <button
-              type="button"
-              className={`cheering-artist-toggle ${artist}`}
-              aria-label={`응원법 가수 선택: 현재 ${artist === 'sungkyu' ? '성규' : '인피니트'}`}
-              onClick={handleArtistToggle}
-            >
-              <span
-                className={`cheering-artist-toggle-button ${artist === 'sungkyu' ? 'active' : ''}`}
-              >
-                성규
-              </span>
-              <span
-                className={`cheering-artist-toggle-button ${artist === 'infinite' ? 'active' : ''}`}
-              >
-                인피니트
-              </span>
-            </button> */}
           </div>
         </div>
-        <div className={viewMode === 'thumbnail' ? 'cheering-thumbnail-grid' : 'cheering-list'}>
+        <div ref={resultsRef} className={viewMode === 'thumbnail' ? 'cheering-thumbnail-grid' : 'cheering-list'}>
           {sortedData.map((item) => (
             <button
               type="button"
@@ -283,10 +261,7 @@ const Cheering: React.FC = () => {
                     <span className="cheering-item-title">{item.title}</span>
                   </span>
                   <span className="cheering-item-right">
-                    {item.tag && <span className="cheering-song-tag">{item.tag}</span>}
-                    <span className={`cheering-item-badge ${item.is_fanchat ? 'fanchat' : 'chorus'}`}>
-                      {item.is_fanchat ? '응원법' : '떼창곡'}
-                    </span>
+                    {item.is_fanchat && <span className="cheering-item-badge fanchat">응원법</span>}
                     <img
                       src={process.env.PUBLIC_URL + '/arrow-icon.svg'}
                       alt=""
