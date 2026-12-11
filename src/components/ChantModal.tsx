@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import '../App.css';
+import { getYoutubeVideoId } from '../utils/youtube';
 
 export type ChantItem = {
   title: string;
@@ -12,9 +13,8 @@ export type ChantItem = {
 };
 
 const getYoutubeEmbedUrl = (url: string): string => {
-  const match = url.match(/youtu\.be\/([^?]+)/);
-  if (match) return `https://www.youtube.com/embed/${match[1]}`;
-  return url;
+  const videoId = getYoutubeVideoId(url);
+  return videoId && !url.includes('/embed/') ? `https://www.youtube.com/embed/${videoId}` : url;
 };
 
 const chantMarkers: Record<string, { end: string; className: string }> = {

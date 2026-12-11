@@ -9,10 +9,11 @@ import GuideMenu from '../../components/GuideMenu';
 import { usePreventZoom } from '../../hooks/usePreventZoom';
 import chantData from '../../data/sungkyu-chant';
 import infiniteChantData from '../../data/infinite-chant.json';
+import { getYoutubeVideoId } from '../../utils/youtube';
 
 type FilterType = 'all' | 'fanchat' | 'chorus' | 'mujip5';
 type ArtistType = 'sungkyu' | 'infinite';
-type SortOrder = 'asc' | 'desc';
+type ViewMode = 'list' | 'thumbnail';
 
 
 
@@ -75,6 +76,31 @@ const normalizeText = (text: string): string => {
   return text.toLowerCase().replace(/\s+/g, '');
 };
 
+const ChantThumbnail = ({ item }: { item: ChantItem }) => {
+  const videoId = getYoutubeVideoId(item.youtube_url);
+
+  return (
+    <>
+      <span className="cheering-thumbnail" aria-hidden="true">
+        <span>{item.title}</span>
+        {videoId && (
+          <img
+            src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
+            alt=""
+            loading="lazy"
+            onError={(event) => { event.currentTarget.hidden = true; }}
+          />
+        )}
+      </span>
+      <span className="cheering-item-title">{item.title}</span>
+      <span className="cheering-thumbnail-details">
+        {item.is_fanchat ? '응원법' : '떼창곡'}
+        {item.tag && <span className="cheering-song-tag">{item.tag}</span>}
+      </span>
+    </>
+  );
+};
+
 const Cheering: React.FC = () => {
   usePreventZoom();
 
@@ -83,7 +109,7 @@ const Cheering: React.FC = () => {
   const initialArtist: ArtistType = artistParam === 'infinite' ? 'infinite' : 'sungkyu';
   const [filter, setFilter] = useState<FilterType>('all');
   const [artist, setArtist] = useState<ArtistType>(initialArtist);
-  const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
+  const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<ChantItem | null>(null);
 
@@ -124,7 +150,7 @@ const Cheering: React.FC = () => {
       const dateA = new Date(a.releaseDate).getTime();
       const dateB = new Date(b.releaseDate).getTime();
 
-      return sortOrder === 'asc' ? dateA - dateB : dateB - dateA;
+      return dateA - dateB;
     });
 
   const handleItemClick = (item: ChantItem) => setSelectedItem(item);
@@ -188,6 +214,31 @@ const Cheering: React.FC = () => {
                 </button>
               )}
             </div>
+            <div className="cheering-view-toggle" data-view={viewMode} role="group" aria-label="응원법 보기 방식">
+              <button
+                type="button"
+                aria-label="목록형"
+                aria-pressed={viewMode === 'list'}
+                onClick={() => setViewMode('list')}
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M7 5h10M7 10h10M7 15h10M3 5h.5M3 10h.5M3 15h.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label="썸네일형"
+                aria-pressed={viewMode === 'thumbnail'}
+                onClick={() => setViewMode('thumbnail')}
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <rect x="3" y="3" width="5" height="5" rx="1" />
+                  <rect x="12" y="3" width="5" height="5" rx="1" />
+                  <rect x="3" y="12" width="5" height="5" rx="1" />
+                  <rect x="12" y="12" width="5" height="5" rx="1" />
+                </svg>
+              </button>
+            </div>
             {/* <button
               type="button"
               className={`cheering-artist-toggle ${artist}`}
@@ -207,68 +258,44 @@ const Cheering: React.FC = () => {
             </button> */}
           </div>
         </div>
-        <div className="cheering-list-meta">
-          <span className="cheering-list-count">총 {filteredData.length}개</span>
-          <button
-            type="button"
-            className="cheering-sort-button"
-            onClick={() =>
-              setSortOrder((current) =>
-                current === 'asc' ? 'desc' : 'asc',
-              )
-            }
-            aria-label={
-              sortOrder === 'asc'
-                ? '발매순 내림차순 정렬로 변경'
-                : '발매순 오름차순 정렬로 변경'
-            }
-          >
-            발매순
-            <span
-              className={`cheering-sort-arrow ${sortOrder === 'asc' ? 'asc' : 'desc'}`}
-              aria-hidden="true"
-            >
-              ↑
-            </span>
-          </button>
-        </div>
-        <div className="cheering-list">
+        <div className={viewMode === 'thumbnail' ? 'cheering-thumbnail-grid' : 'cheering-list'}>
           {sortedData.map((item) => (
-            <div
+            <button
+              type="button"
               key={item.title}
-              className="cheering-item"
+              className={viewMode === 'thumbnail' ? 'cheering-thumbnail-card' : 'cheering-item'}
               onClick={() => handleItemClick(item)}
             >
-              <div className="cheering-item-left">
-                <div className="cheering-item-album">
-                  {getAlbumCover(item.title) ? (
+              {viewMode === 'thumbnail' ? <ChantThumbnail item={item} /> : (
+                <>
+                  <span className="cheering-item-left">
+                    <span className="cheering-item-album">
+                      {getAlbumCover(item.title) ? (
+                        <img
+                          src={process.env.PUBLIC_URL + getAlbumCover(item.title)}
+                          alt=""
+                          className="cheering-item-album-img"
+                        />
+                      ) : (
+                        <span className="cheering-item-album-placeholder" />
+                      )}
+                    </span>
+                    <span className="cheering-item-title">{item.title}</span>
+                  </span>
+                  <span className="cheering-item-right">
+                    {item.tag && <span className="cheering-song-tag">{item.tag}</span>}
+                    <span className={`cheering-item-badge ${item.is_fanchat ? 'fanchat' : 'chorus'}`}>
+                      {item.is_fanchat ? '응원법' : '떼창곡'}
+                    </span>
                     <img
-                      src={process.env.PUBLIC_URL + getAlbumCover(item.title)}
-                      alt={item.title}
-                      className="cheering-item-album-img"
+                      src={process.env.PUBLIC_URL + '/arrow-icon.svg'}
+                      alt=""
+                      className="cheering-item-arrow"
                     />
-                  ) : (
-                    <div className="cheering-item-album-placeholder" />
-                  )}
-                </div>
-                <span className="cheering-item-title">{item.title}</span>
-              </div>
-              <div className="cheering-item-right">
-                {item.tag && (
-                  <span className="cheering-song-tag">{item.tag}</span>
-                )}
-                <span
-                  className={`cheering-item-badge ${item.is_fanchat ? 'fanchat' : 'chorus'}`}
-                >
-                  {item.is_fanchat ? '응원법' : '떼창곡'}
-                </span>
-                <img
-                  src={process.env.PUBLIC_URL + '/arrow-icon.svg'}
-                  alt="Arrow"
-                  className="cheering-item-arrow"
-                />
-              </div>
-            </div>
+                  </span>
+                </>
+              )}
+            </button>
           ))}
           {filteredData.length === 0 && (
             <div className="cheering-empty-message">
