@@ -42,7 +42,7 @@ const chantData = [
     {{60초로 충분한}} <<story>>
     {{내 삶에서 넌 사라졌어}}
     {{널 잡지 않았어}}
-    {{이 맘을 본 건}}
+    {{니 맘을 본 건}}
     {{짧지 않은 time}}
     <<넌 그런 사람>>
     {{네겐 충분한}} <<story>>
@@ -123,6 +123,7 @@ const chantData = [
     그 어떤 것도 잊질 못해
     마치 손을 내밀면 닿을 듯 선명해
 
+    (*2026부산록페스티벌 편곡 ver. 후렴 떼창)
     {{I miss you}}
     {{I miss you}}
     {{I miss you}}
@@ -214,13 +215,13 @@ const chantData = [
     너여야만 해
 
     {{I want you back}}
-    {{Yes I want you back}}
+    {{Yes I want you back, girl}}
 
     {{I want you back}}
-    {{Yes I want you back}}
+    {{Yes I want you back, girl}}
 
     {{I want you back}}
-    {{Yes I want you back}}
+    {{Yes I want you back, girl}}
 `,
     releaseDate: '2015-05-11',
   },
@@ -461,15 +462,7 @@ const chantData = [
     이 두 손을 꼭 잡아줘
     내 손을 잡아줘
 
-    <<I want you to be always by my side>>
-    <<I want you to be always by my side>>
-    <<I want you to be always by my side>>
-    <<I want you to be always by my side>>
-
-    <<I want you to be always by my side>>
-    <<I want you to be always by my side>>
-    <<I want you to be always by my side>>
-    <<I want you to be always by my side>>
+    <<I WANT YOU TO BE ALWAYS BY MY SIDE>> X 8
     `,
     releaseDate: '2018-02-26',
   },
@@ -488,11 +481,11 @@ const chantData = [
     {{믿기 힘들겠지만 다 사실인 걸}}
     {{이 모든 게}}
 
-    {{Oh it's true love}}
+    {{OH IT’S TRUE LOVE}}
     {{내 맘을 믿어줘}}
-    {{Yeah it's true love}}
+    {{YEAH IT’S TRUE LOVE}}
     {{이 맘을 받아줘}}
-    {{Take my love love love}}
+    {{TAKE MY LOVE LOVE LOVE}}
     {{계속 모른 척 감춰놓기엔}}
     {{널 향한 내 이 마음이 너무 커}}
 
@@ -505,11 +498,11 @@ const chantData = [
     {{내 마음은 그런 게 아니란 말이야}}
     {{이 모든 건}}
 
-    {{Oh it's true love}}
+    {{OH IT’S TRUE LOVE}}
     {{내 맘을 믿어줘}}
-    {{Yeah it's true love}}
+    {{YEAH IT’S TRUE LOVE}}
     {{이 맘을 받아줘}}
-    {{Take my love love love}}
+    {{TAKE MY LOVE LOVE LOVE}}
     {{계속 모른 척 감춰놓기엔}}
     {{널 향한 내 이 마음이 너무 커}}
 
@@ -517,18 +510,18 @@ const chantData = [
     반쪽뿐인 나의 이 위로가
     온전히 널 안을 수 있게
 
-    {{Oh it's true love}}
+    {{OH IT’S TRUE LOVE}}
     {{내 맘을 믿어줘}}
-    {{Yeah it's true love}}
+    {{YEAH IT’S TRUE LOVE}}
     {{이 맘을 받아줘}}
-    {{Take my love love love}}
+    {{TAKE MY LOVE LOVE LOVE}}
     {{계속 모른 척 감춰놓기엔}}
     {{널 향한 내 이 마음이 너무 커}}
 
-    {{True love}}
-    {{True love}}
+    {{TRUE LOVE}}
+    {{TRUE LOVE}}
 
-    {{Take my love love love}}
+    {{TAKE MY LOVE LOVE LOVE}}
     {{계속 모른 척 감춰놓기엔}}
     {{널 향한 내 이 마음이 너무 커}}
     `,
@@ -870,47 +863,47 @@ const chantData = [
     is_fanchat: false,
     aliases: [],
     chant: lyrics`
-    Oh Oh
-    스치듯이 지나가는
-    순간 속에 평생을 담아버린 듯해
-    마치 운명처럼
-    그런 건 또 아닌데
-    영화 속 한 장면처럼 아주 선명하게
-    머릿속에 남겨져
-    지워지질 않고
-    눈을 떠도 감아도
-    아른거리기만 해
+    {{Oh Oh}}
+    {{스치듯이 지나가는}}
+    {{순간 속에 평생을 담아버린 듯해}}
+    {{마치 운명처럼}}
+    {{그런 건 또 아닌데}}
+    {{영화 속 한 장면처럼 아주 선명하게}}
+    {{머릿속에 남겨져}}
+    {{지워지질 않고}}
+    {{눈을 떠도 감아도}}
+    {{아른거리기만 해}}
 
-    난 널 잊지 못할 것 같아
-    계속 생각이 날 것 같아
-    난 널 잊지 못할 것 같아
-    맘대로 잘 안될 것 같아
+    {{난 널 잊지 못할 것 같아}}
+    {{계속 생각이 날 것 같아}}
+    {{난 널 잊지 못할 것 같아}}
+    {{맘대로 잘 안될 것 같아}}
 
-    스치듯이 내게 머문
-    그 눈빛이 내 전부를 주고 싶을 만큼
-    너무 아름다워
-    이러면 안 되는데
-    영화 속 한 장면처럼 아주 선명하게
-    머릿속에 남겨져
-    지워지질 않고
-    눈을 떠도 감아도 아른거리기만 해
+    {{스치듯이 내게 머문}}
+    {{그 눈빛이 내 전부를 주고 싶을 만큼}}
+    {{너무 아름다워}}
+    {{이러면 안 되는데}}
+    {{영화 속 한 장면처럼 아주 선명하게}}
+    {{머릿속에 남겨져}}
+    {{지워지질 않고}}
+    {{눈을 떠도 감아도 아른거리기만 해}}
 
-    난 널 잊지 못할 것 같아
-    계속 생각이 날 것 같아
-    난 널 잊지 못할 것 같아
-    맘대로 잘 안될 것 같아
-    난 널 잊지 못할 것 같아
-    계속 생각이 날 것 같아
-    난 널 잊지 못할 것 같아
-    시간이 멈춘 것만 같아
+    {{난 널 잊지 못할 것 같아}}
+    {{계속 생각이 날 것 같아}}
+    {{난 널 잊지 못할 것 같아}}
+    {{맘대로 잘 안될 것 같아}}
+    {{난 널 잊지 못할 것 같아}}
+    {{계속 생각이 날 것 같아}}
+    {{난 널 잊지 못할 것 같아}}
+    {{시간이 멈춘 것만 같아}}
 
-    몇 번 본 적도 없는 널
-    그리다 보면
-    어느새 또 하루가 져버려
-    거리를 가득 메운 소음도
-    내 방안 흐르는 적막함도
-    모두 널 부르는 것만 같고
-    너에게 갇혀버린 것 같아
+    {{몇 번 본 적도 없는 널}}
+    {{그리다 보면}}
+    {{어느새 또 하루가 져버려}}
+    {{거리를 가득 메운 소음도}}
+    {{내 방안 흐르는 적막함도}}
+    {{모두 널 부르는 것만 같고}}
+    {{너에게 갇혀버린 것 같아}}
     `,
     releaseDate: '2021-03-29',
   },
@@ -1140,7 +1133,7 @@ const chantData = [
     {{그저 날 안아준 너를}}
     {{이런 날 빛내줘 고마워}}
 
-    'You don't have to try so hard'
+    You don't have to try so hard
     날 감싸 주던 너
     그때 그때 그때에 너와 나
     You don't have to cry for me
@@ -1382,11 +1375,10 @@ const chantData = [
     <<고요해져 가>>
     {{잔잔한 바다처럼 깊고 어두워}}
 
-    구해줘 제발 이 지겨운
-    회색빛 속에서
+    '구해줘 제발 이 지겨운 회색빛 속에서'
     빛을 잃기 전에
     그래 잊기 전에
-    <<Oh stop>>
+    <<'Oh stop'>>
 
     {{I fallin' down 그때로 divin'}}
     {{엉망진창 난 맘에 들어}}
@@ -1413,11 +1405,10 @@ const chantData = [
     <<고요해져 가>>
     {{잔잔한 바다처럼 깊고 어두워}}
 
-    구해줘 제발 이 지겨운
-    회색빛 속에서
+    '구해줘 제발 이 지겨운 회색빛 속에서'
     빛을 잃기 전에
     그래 잊기 전에
-    <<Oh stop>>
+    <<'Oh stop'>>
 
     {{I fallin' down 그때로 divin'}}
     {{엉망진창 난 맘에 들어}}

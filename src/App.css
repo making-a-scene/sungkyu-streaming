@@ -2421,6 +2421,10 @@ html, body {
     border-inline-start: 1px solid #343434;
 }
 
+.cheering-modal-info-box-mobile {
+    display: none;
+}
+
 .cheering-modal-heart {
     display: inline-block;
     width: 1.2em;
@@ -2468,6 +2472,56 @@ html, body {
     min-height: 32px;
     background: #000000;
     border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+    .cheering-modal {
+        --modal-gutter: clamp(12px, 12vw - 24px, 24px);
+        top: 6px;
+    }
+
+    .cheering-modal-header,
+    .cheering-modal-content {
+        padding-inline: var(--modal-gutter);
+    }
+
+    .cheering-modal-header {
+        border-bottom: 0;
+    }
+
+    .cheering-modal-close {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .cheering-modal-info-box-desktop {
+        display: none;
+    }
+
+    .cheering-modal-info-box-mobile {
+        --legend-gap: clamp(8px, 5vw - 8px, 12px);
+        display: flex;
+        justify-content: center;
+        gap: var(--legend-gap);
+        background: #2C2C2C;
+        border-radius: 8px;
+        padding: 13px clamp(4px, 1.5vw, 12px);
+        margin-bottom: 20px;
+        font-size: clamp(10px, 3.3vw, 14px);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .cheering-modal-info-box-mobile > span {
+        flex: 0 0 auto;
+        padding-inline: 0;
+    }
+
+    .cheering-modal-info-box-mobile > span + span {
+        border-inline-start-color: #666666;
+        padding-inline-start: var(--legend-gap);
+    }
 }
 
 /* Modal Tablet Responsive */
