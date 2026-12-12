@@ -2,13 +2,15 @@
 // Open with << (sing), [[ (cheer), or {{ (sing along with the lead).
 // Close with >>, ]], or }} to end the color before the end of the line.
 const lyrics = ([text]: TemplateStringsArray): string[] =>
-  text.slice(1, -1).split('\n');
+  text.slice(1, -1).split("\n");
 
 const chantData = [
   {
-    title: '60초',
+    title: "60초",
     is_fanchat: true,
-    aliases: ['60초', '육십초'],
+    is_chorus: true,
+    aliases: ["60초", "육십초"],
+    youtube_url: "https://youtu.be/LCn9TXyzZP8",
     chant: lyrics`
     종종 걸어오다 멈춰
     두리번대다가 너와 마주친 <<시선!>>
@@ -67,12 +69,13 @@ const chantData = [
     {{널 잡지 않았어 니 맘을 본걸}}
     {{짧지 않은 time}}
 `,
-    releaseDate: '2012-11-19',
+    releaseDate: "2012-11-19",
   },
   {
-    title: 'Shine',
+    title: "Shine",
     is_fanchat: false,
-    aliases: ['샤인', 'Shine'],
+    aliases: ["샤인", "Shine"],
+    youtube_url: "https://youtu.be/kEHd23cD4Ow",
     chant: lyrics`
     늘 항상 이 맘 때쯤엔
     니가 내게 했던 그 말이 떠올라
@@ -150,12 +153,13 @@ const chantData = [
     {{I miss you}}
     {{Oh I miss you}}
 `,
-    releaseDate: '2012-11-19',
+    releaseDate: "2012-11-19",
   },
   {
-    title: '너여야만 해',
+    title: "너여야만 해",
     is_fanchat: false,
-    aliases: ['너여야만 해', '너여야만해'],
+    aliases: ["너여야만 해", "너여야만해"],
+    youtube_url: "https://youtu.be/_ZX1mQqg0TQ",
     chant: lyrics`
     I want you back
     난 네가 없으면
@@ -223,12 +227,13 @@ const chantData = [
     {{I want you back}}
     {{Yes I want you back, girl}}
 `,
-    releaseDate: '2015-05-11',
+    releaseDate: "2015-05-11",
   },
   {
-    title: 'Kontrol',
+    title: "Kontrol",
     is_fanchat: true,
-    aliases: ['컨트롤', 'Kontrol'],
+    aliases: ["컨트롤", "Kontrol"],
+    youtube_url: "https://youtu.be/-BdqWkkDFxs",
     chant: lyrics`
     아파하는 건 내가
     다 알아서 할 테니까 [[김성규!]]
@@ -289,12 +294,13 @@ const chantData = [
     하루하루 이렇게
     내 마음 속엔 늘 항상 너밖에 없어
     `,
-    releaseDate: '2015-05-11',
+    releaseDate: "2015-05-11",
   },
   {
-    title: 'Daydream',
+    title: "Daydream",
     is_fanchat: false,
-    aliases: ['데이드림', 'Daydream'],
+    aliases: ["데이드림", "Daydream"],
+    youtube_url: "https://youtu.be/Gfcgf7Z1Yv0",
     chant: lyrics`
     나의 머릿속은 온통
     너에 대한 생각으로 가득해
@@ -371,12 +377,13 @@ const chantData = [
     너의 그 입술에
     나의 입 맞추고 싶어
     `,
-    releaseDate: '2015-05-11',
+    releaseDate: "2015-05-11",
   },
   {
-    title: '답가',
+    title: "답가",
     is_fanchat: false,
-    aliases: ['답가'],
+    aliases: ["답가"],
+    youtube_url: "https://youtu.be/llf2EoAHyRs",
     chant: lyrics`
     왜 이렇게 항상 후회만
     늘 똑같은 실수를 반복하는지
@@ -400,12 +407,13 @@ const chantData = [
     <<널 웃게 해줄게>>
     <<널 웃게 해줄게>>
     `,
-    releaseDate: '2015-05-11',
+    releaseDate: "2015-05-11",
   },
   {
-    title: '머물러줘',
+    title: "머물러줘",
     is_fanchat: false,
-    aliases: ['머물러줘', '머물러 줘'],
+    youtube_url: "https://youtu.be/Q-wsp0ZXBi4",
+    aliases: ["머물러줘", "머물러 줘"],
     chant: lyrics`
     언젠가부터 힘에 겨워질 때마다
     눈에 눈물이 맺힐 때마다
@@ -464,12 +472,13 @@ const chantData = [
 
     <<I WANT YOU TO BE ALWAYS BY MY SIDE>> X 8
     `,
-    releaseDate: '2018-02-26',
+    releaseDate: "2018-02-26",
   },
   {
-    title: 'True Love',
+    title: "True Love",
     is_fanchat: false,
-    aliases: ['트루럽', '트루러브'],
+    aliases: ["트루럽", "트루러브"],
+    youtube_url: "https://youtu.be/Yz7jm4XJ74E",
     chant: lyrics`
     솔직히
     사실대로 다 얘기할게
@@ -525,12 +534,13 @@ const chantData = [
     {{계속 모른 척 감춰놓기엔}}
     {{널 향한 내 이 마음이 너무 커}}
     `,
-    releaseDate: '2018-02-26',
+    releaseDate: "2018-02-26",
   },
   {
-    title: '끌림',
+    title: "끌림",
     is_fanchat: true,
-    aliases: ['끌림'],
+    aliases: ["끌림"],
+    youtube_url: "https://youtu.be/qZGJPF63pFU",
     chant: lyrics`
     우리 분명 같은 하늘
     아래 살고 있는 거 맞지? [[맞지!]]
@@ -582,12 +592,13 @@ const chantData = [
     질 수가 없어
     그럴 수 없어
     `,
-    releaseDate: '2018-02-26',
+    releaseDate: "2018-02-26",
   },
   {
-    title: 'Sentimental',
+    title: "Sentimental",
     is_fanchat: false,
-    aliases: ['센티멘탈', 'Sentimental'],
+    aliases: ["센티멘탈", "Sentimental"],
+    youtube_url: "https://youtu.be/qzhgOlv8LRQ",
     chant: lyrics`
     너를 첨 본 순간 그날 이후로
     머릿속이 뭔가 엄청 복잡해
@@ -644,12 +655,13 @@ const chantData = [
     {{어딜 가도}} 그리움의 연속일 뿐
     {{난 어딜 가도}} 네 생각만 가득할 뿐
     `,
-    releaseDate: '2018-02-26',
+    releaseDate: "2018-02-26",
   },
   {
     title: "DIVIN'",
     is_fanchat: false,
-    aliases: ['다이빈', 'DIVIN'],
+    aliases: ["다이빈", "DIVIN"],
+    youtube_url: "https://youtu.be/nNcEfqqr3uQ",
     chant: lyrics`
     헤엄치고 있어 어디론가
     가도 가도 끝이 안 보여
@@ -700,12 +712,13 @@ const chantData = [
     {{네게 깊게 더 깊게 DIVIN' DIVIN'}}
     {{DIVIN'}}
     `,
-    releaseDate: '2020-12-14',
+    releaseDate: "2020-12-14",
   },
   {
-    title: 'Climax',
+    title: "Climax",
     is_fanchat: false,
-    aliases: ['클막', '클라이막스'],
+    aliases: ["클막", "클라이막스"],
+    youtube_url: "https://youtu.be/OoXqnXrJBjk",
     chant: lyrics`
     Turn Off The Lights 막이 내리고
     고요한 Time 숨을 고르네
@@ -752,12 +765,13 @@ const chantData = [
     {{난 여기 있어 처음 그때에 나처럼}}
     {{아직 멀었어 내 노래에 Climax}}
 `,
-    releaseDate: '2020-12-14',
+    releaseDate: "2020-12-14",
   },
   {
-    title: 'HUSH',
+    title: "HUSH",
     is_fanchat: false,
-    aliases: ['허쉬', 'HUSH'],
+    aliases: ["허쉬", "HUSH"],
+    youtube_url: "https://youtu.be/FoEKdWGLhTM",
     chant: lyrics`
     {{가끔 우릴 보면 말야}}
     {{쓸데없이 말이 많아}}
@@ -807,12 +821,13 @@ const chantData = [
     그냥 내게로 와 내가
     <<꼭 안아 줄 테니까>>
     `,
-    releaseDate: '2021-03-29',
+    releaseDate: "2021-03-29",
   },
   {
-    title: 'You',
+    title: "You",
     is_fanchat: false,
-    aliases: ['유', 'You'],
+    aliases: ["유", "You"],
+    youtube_url: "https://youtu.be/ExZydwXT3o0",
     chant: lyrics`
     생각해 보고 생각해봐도
     믿을 수 없는 그런 일들이 일어나기도 해
@@ -856,12 +871,13 @@ const chantData = [
     존재하지 않는 그 시간만큼
     내 곁에서 <<머물러줘요>>
     `,
-    releaseDate: '2021-03-29',
+    releaseDate: "2021-03-29",
   },
   {
-    title: '나의 하루',
+    title: "나의 하루",
     is_fanchat: false,
     aliases: [],
+    youtube_url: "https://youtu.be/NUcuyf44V0c",
     chant: lyrics`
     {{Oh Oh}}
     {{스치듯이 지나가는}}
@@ -905,12 +921,13 @@ const chantData = [
     {{모두 널 부르는 것만 같고}}
     {{너에게 갇혀버린 것 같아}}
     `,
-    releaseDate: '2021-03-29',
+    releaseDate: "2021-03-29",
   },
   {
-    title: 'Ready To Go',
+    title: "Ready To Go",
     is_fanchat: false,
-    aliases: ['레디투고'],
+    aliases: ["레디투고"],
+    youtube_url: "https://youtu.be/Kfvj5X3OopY",
     chant: lyrics`
     어릴 때 엄마가 내게 하셨던 말
     지나간 끼닌 다시 돌아 오지 않아
@@ -959,12 +976,13 @@ const chantData = [
     Ready to go <<(라라라라라라라라)>>
     So let's go <<(라라라라)>>
 `,
-    releaseDate: '2022-01-05',
+    releaseDate: "2022-01-05",
   },
   {
-    title: 'Savior',
+    title: "Savior",
     is_fanchat: false,
-    aliases: ['세이비어'],
+    aliases: ["세이비어"],
+    youtube_url: "https://youtu.be/o-cB3w7n8ww",
     chant: lyrics`
     저기 멀리로 달려줘 <<hoo hoo hoo>>
     혹시 절벽이라 해도 <<hoo hoo hoo>>
@@ -1016,12 +1034,13 @@ const chantData = [
     Wherever we are
     너만이 나의 savior
     `,
-    releaseDate: '2022-04-22',
+    releaseDate: "2022-04-22",
   },
   {
-    title: '안개',
+    title: "안개",
     is_fanchat: false,
-    aliases: ['안개'],
+    aliases: ["안개"],
+    youtube_url: "https://youtu.be/Yd8IiPSwVi8",
     chant: lyrics`
     그날의 우리의
     기억은 시간 따라 조금씩
@@ -1081,12 +1100,13 @@ const chantData = [
     {{다 스쳐}}
     {{그 짙은 안개 사이로}}
     `,
-    releaseDate: '2022-04-22',
+    releaseDate: "2022-04-22",
   },
   {
-    title: '꼭 (Like a dream)',
+    title: "꼭 (Like a dream)",
     is_fanchat: false,
-    aliases: ['꼭', 'Like a dream'],
+    aliases: ["꼭", "Like a dream"],
+    youtube_url: "https://youtu.be/vFBhGvCaY3o",
     chant: lyrics`
     없었어 두려움조차 무섭지
     않았어 눈감은 듯 어둠은
@@ -1157,12 +1177,13 @@ const chantData = [
     {{알아 네 맘과 같아}}
     {{이런 날 빛내줘 고마워}}
     `,
-    releaseDate: '2022-11-13',
+    releaseDate: "2022-11-13",
   },
   {
-    title: 'Small Talk',
+    title: "Small Talk",
     is_fanchat: true,
-    aliases: ['스몰톡', '스몰토크'],
+    aliases: ["스몰톡", "스몰토크"],
+    youtube_url: "https://youtu.be/zETJlNFZ8Ok",
     chant: lyrics`
     [[(00:04) 김성규! 김성규! 김성규! 김성규!]]
 
@@ -1259,12 +1280,13 @@ const chantData = [
     {{You got me dreaming}}
     {{You got me thinking}} <<about you!>> [[함성]]
     `,
-    releaseDate: '2023-06-28',
+    releaseDate: "2023-06-28",
   },
   {
-    title: 'It Will Be',
+    title: "It Will Be",
     is_fanchat: false,
-    aliases: ['잇윌비', 'It Will Be'],
+    aliases: ["잇윌비", "It Will Be"],
+    youtube_url: "https://youtu.be/WqMGubBPLas",
     chant: lyrics`
     비가 그친 오후처럼
     햇살들이 날 감싸고
@@ -1348,12 +1370,13 @@ const chantData = [
     <<(오오오오오)>>
     <<(오오오오오)>>
     `,
-    releaseDate: '2023-06-28',
+    releaseDate: "2023-06-28",
   },
   {
-    title: 'Go Again',
+    title: "Go Again",
     is_fanchat: false,
-    aliases: ['고어게인', 'Go Again'],
+    aliases: ["고어게인", "Go Again"],
+    youtube_url: "https://youtu.be/EwkFLY3TKRY",
     chant: lyrics`
     {{I fallin' down 그때로 divin'}}
     {{엉망진창 난 맘에 들어}}
@@ -1427,14 +1450,14 @@ const chantData = [
 
     {{Let's go again}}
     `,
-    releaseDate: '2023-06-28',
+    releaseDate: "2023-06-28",
   },
   {
-    title: '모범답안 (Answer)',
+    title: "모범답안 (Answer)",
     is_fanchat: false,
     is_otm: true,
-    aliases: ['모범답안', '앤서', 'Answer'],
-    youtube_url: 'https://youtu.be/mT4_8HybZ0M',
+    aliases: ["모범답안", "앤서", "Answer"],
+    youtube_url: "https://youtu.be/1xHPBDwISHU",
     chant: lyrics`
     뒤척이던 밤들
     수많은 고민들
@@ -1510,12 +1533,13 @@ const chantData = [
     <<(Oh)>>
     Just walk right through you
     `,
-    releaseDate: '2026-03-02',
+    releaseDate: "2026-03-02",
   },
   {
-    title: 'Closer',
+    title: "Closer",
     is_fanchat: false,
-    aliases: ['closer', '클로저'],
+    aliases: ["closer", "클로저"],
+    youtube_url: "https://youtu.be/Yv1JTAB9Gxw",
     chant: lyrics`
     뭘 그리 어렵게 생각하려고 해
     이미 난 너에게 그리고 넌 내게
@@ -1577,7 +1601,7 @@ const chantData = [
     곁에 머물러줘
     I want you closer
     `,
-    releaseDate: '2026-12-11',
+    releaseDate: "2026-12-11",
   },
 ];
 
