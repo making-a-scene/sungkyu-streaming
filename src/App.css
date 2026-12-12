@@ -2510,13 +2510,27 @@ button.cheering-item {
   word-break: keep-all;
 }
 
-.cheering-modal-info-box > span {
+.cheering-modal-info-box > button {
   flex: 1 1 auto;
-  padding-inline: clamp(6px, 2vw, 12px);
+  padding: 0 clamp(6px, 2vw, 12px);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-family: Pretendard;
+  cursor: pointer;
 }
 
-.cheering-modal-info-box > span + span {
+.cheering-modal-info-box > button + button {
   border-inline-start: 1px solid #343434;
+}
+
+.cheering-modal-info-box > button[aria-pressed="false"] {
+  color: #adadad;
+}
+
+.cheering-modal-info-box > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .cheering-modal-info-box-mobile {
@@ -2611,12 +2625,12 @@ button.cheering-item {
     white-space: nowrap;
   }
 
-  .cheering-modal-info-box-mobile > span {
+  .cheering-modal-info-box-mobile > button {
     flex: 0 0 auto;
     padding-inline: 0;
   }
 
-  .cheering-modal-info-box-mobile > span + span {
+  .cheering-modal-info-box-mobile > button + button {
     border-inline-start-color: #666666;
     padding-inline-start: var(--legend-gap);
   }
