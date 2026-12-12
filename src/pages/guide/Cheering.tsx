@@ -79,8 +79,8 @@ const ChantThumbnail = ({ item }: { item: ChantItem }) => {
 
   return (
     <>
-      <span className="cheering-thumbnail" aria-hidden="true">
-        <span>{item.title}</span>
+      <span className="cheering-thumbnail">
+        <span aria-hidden="true">{item.title}</span>
         {videoId && (
           <img
             src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
@@ -89,9 +89,9 @@ const ChantThumbnail = ({ item }: { item: ChantItem }) => {
             onError={(event) => { event.currentTarget.hidden = true; }}
           />
         )}
+        {item.is_fanchat && <span className="cheering-item-badge fanchat">응원법</span>}
       </span>
       <span className="cheering-item-title">{item.title}</span>
-      {item.is_fanchat && <span className="cheering-thumbnail-details">응원법</span>}
     </>
   );
 };

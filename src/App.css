@@ -1846,7 +1846,7 @@ body:has(.cheering-main) {
 .cheering-fanchat-filter {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   min-height: 40px;
   color: #ececec;
   font-family: Pretendard;
@@ -2061,14 +2061,10 @@ body:has(.cheering-main) {
   object-fit: cover;
 }
 
-.cheering-thumbnail-details {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  color: #adadad;
-  font-family: Pretendard;
-  font-size: 13px;
+.cheering-thumbnail > .cheering-item-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
 }
 
 .cheering-empty-message {
