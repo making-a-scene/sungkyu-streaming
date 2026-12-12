@@ -13,6 +13,8 @@ import { getYoutubeVideoId } from '../../utils/youtube';
 type ArtistType = 'sungkyu' | 'infinite';
 type ViewMode = 'list' | 'thumbnail';
 
+const VIEW_MODE_STORAGE_KEY = 'cheering-view-mode';
+
 
 
 // Album cover mapping
@@ -103,7 +105,13 @@ const Cheering: React.FC = () => {
   const initialArtist: ArtistType = artistParam === 'infinite' ? 'infinite' : 'sungkyu';
   const [fanchatOnly, setFanchatOnly] = useState(false);
   const [artist, setArtist] = useState<ArtistType>(initialArtist);
-  const [viewMode, setViewMode] = useState<ViewMode>('list');
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    try {
+      return window.localStorage.getItem(VIEW_MODE_STORAGE_KEY) === 'thumbnail' ? 'thumbnail' : 'list';
+    } catch {
+      return 'list';
+    }
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<ChantItem | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -115,6 +123,15 @@ const Cheering: React.FC = () => {
     setArtist(nextArtist);
     setFanchatOnly(false);
   }, [artistParam]);
+
+  const handleViewModeChange = (mode: ViewMode) => {
+    setViewMode(mode);
+    try {
+      window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
+    } catch {
+      // 브라우저 저장소에 접근할 수 없어도 보기 전환은 동작한다.
+    }
+  };
 
   const handleFanchatFilterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const results = resultsRef.current;
@@ -229,7 +246,7 @@ const Cheering: React.FC = () => {
                 type="button"
                 aria-label="목록형"
                 aria-pressed={viewMode === 'list'}
-                onClick={() => setViewMode('list')}
+                onClick={() => handleViewModeChange('list')}
               >
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                   <path d="M7 5h10M7 10h10M7 15h10M3 5h.5M3 10h.5M3 15h.5" />
@@ -239,7 +256,7 @@ const Cheering: React.FC = () => {
                 type="button"
                 aria-label="썸네일형"
                 aria-pressed={viewMode === 'thumbnail'}
-                onClick={() => setViewMode('thumbnail')}
+                onClick={() => handleViewModeChange('thumbnail')}
               >
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <rect x="3" y="3" width="5" height="5" rx="1" />
