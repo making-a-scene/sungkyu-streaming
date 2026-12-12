@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import '../App.css';
+import { getYoutubeVideoId } from '../utils/youtube';
 
 export type ChantItem = {
   title: string;
   releaseDate: string;
   is_fanchat: boolean;
+  is_chorus?: boolean;
   aliases: string[];
   chant: string | string[];
   tag?: string;
@@ -12,18 +14,20 @@ export type ChantItem = {
 };
 
 const getYoutubeEmbedUrl = (url: string): string => {
-  const match = url.match(/youtu\.be\/([^?]+)/);
-  if (match) return `https://www.youtube.com/embed/${match[1]}`;
-  return url;
+  const videoId = getYoutubeVideoId(url);
+  return videoId && !url.includes('/embed/') ? `https://www.youtube.com/embed/${videoId}` : url;
 };
 
-const chantMarkers: Record<string, { end: string; className: string }> = {
+type ChantColor = 'chant-yellow' | 'chant-blue' | 'chant-green';
+type ChantHighlights = Record<ChantColor, boolean>;
+
+const chantMarkers: Record<string, { end: string; className: ChantColor }> = {
   '<<': { end: '>>', className: 'chant-yellow' },
   '[[': { end: ']]', className: 'chant-blue' },
   '{{': { end: '}}', className: 'chant-green' },
 };
 
-const parseChant = (chant: ChantItem['chant']) => {
+const parseChant = (chant: ChantItem['chant'], highlights: ChantHighlights) => {
   const lines = typeof chant === 'string' ? chant.split('\n') : chant;
   return lines.map((line, lineIndex) => {
     const parts: React.ReactNode[] = [];
@@ -51,7 +55,7 @@ const parseChant = (chant: ChantItem['chant']) => {
       const endIndex = remaining.indexOf(marker.end, nextMarkerStart + 2);
       const coloredText = remaining.slice(nextMarkerStart + 2, endIndex === -1 ? undefined : endIndex);
       parts.push(
-        <span key={`${lineIndex}-${keyCounter++}`} className={marker.className}>
+        <span key={`${lineIndex}-${keyCounter++}`} className={highlights[marker.className] ? marker.className : undefined}>
           {coloredText}
         </span>,
       );
@@ -74,6 +78,17 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
   artist?: 'sungkyu' | 'infinite';
 }) => {
   const [isClosing, setIsClosing] = useState(false);
+  const [highlights, setHighlights] = useState<ChantHighlights>({
+    'chant-yellow': true,
+    'chant-blue': true,
+    'chant-green': true,
+  });
+  const lead = artist === 'sungkyu' ? '성규' : '멤버';
+  const legend = [
+    { color: 'chant-yellow', desktop: '노래 가사 같이 부르기', mobile: '가사 같이 부르기' },
+    { color: 'chant-blue', desktop: '응원법 크게 외치기', mobile: '크게 외치기' },
+    { color: 'chant-green', desktop: lead + '의 리드에 맞춰 떼창', mobile: lead + ' 리드에 맞춰 떼창' },
+  ] as const;
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
@@ -91,8 +106,10 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') handleClose();
       if (event.key === 'Tab') {
-        const controls = dialog.current?.querySelectorAll<HTMLElement>('button, iframe, a[href], input, [tabindex="0"]');
-        if (!controls?.length) return;
+        const controls = Array.from(
+          dialog.current?.querySelectorAll<HTMLElement>('button, iframe, a[href], input, [tabindex="0"]') ?? [],
+        ).filter(control => control.getClientRects().length > 0);
+        if (!controls.length) return;
         const first = controls[0];
         const last = controls[controls.length - 1];
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
@@ -126,14 +143,9 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
                 <span className="cheering-modal-title">
                   {item.title}
                 </span>
-                {item.tag && (
-                  <span className="cheering-song-tag">{item.tag}</span>
+                {item.is_fanchat && (
+                  <span className="cheering-modal-badge fanchat">응원법</span>
                 )}
-                <span
-                  className={`cheering-modal-badge ${item.is_fanchat ? 'fanchat' : 'chorus'}`}
-                >
-                  {item.is_fanchat ? '응원법' : '떼창곡'}
-                </span>
               </div>
               <button
                 type="button"
@@ -149,25 +161,22 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
               </button>
             </div>
             <div className="cheering-modal-content">
-              <div className="cheering-modal-info-box cheering-modal-info-box-desktop">
-                <span className="chant-yellow">
-                  <span className="cheering-modal-heart" aria-hidden="true" /> 노래 가사 같이 부르기
-                </span>
-                <span className="chant-blue">
-                  <span className="cheering-modal-heart" aria-hidden="true" /> 응원법 크게 외치기
-                </span>
-                <span className="chant-green">
-                  <span className="cheering-modal-heart" aria-hidden="true" />{' '}
-                  {artist === 'sungkyu' ? '성규의 리드에 맞춰 떼창' : '멤버의 리드에 맞춰 떼창'}
-                </span>
-              </div>
-              <div className="cheering-modal-info-box cheering-modal-info-box-mobile">
-                <span className="chant-yellow">가사 같이 부르기</span>
-                <span className="chant-blue">크게 외치기</span>
-                <span className="chant-green">
-                  {artist === 'sungkyu' ? '성규 리드에 맞춰 떼창' : '멤버 리드에 맞춰 떼창'}
-                </span>
-              </div>
+              {(['desktop', 'mobile'] as const).map(layout => (
+                <div key={layout} className={`cheering-modal-info-box cheering-modal-info-box-${layout}`}>
+                  {legend.map(({ color, ...labels }) => (
+                    <button
+                      key={color}
+                      type="button"
+                      className={color}
+                      aria-pressed={highlights[color]}
+                      onClick={() => setHighlights(previous => ({ ...previous, [color]: !previous[color] }))}
+                    >
+                      {layout === 'desktop' && <span className="cheering-modal-heart" aria-hidden="true" />}{' '}
+                      {labels[layout]}
+                    </button>
+                  ))}
+                </div>
+              ))}
               {item.youtube_url && (
                 <div className="cheering-modal-youtube">
                   <iframe
@@ -179,7 +188,7 @@ const ChantModal = ({ item, onClose, artist = 'sungkyu' }: {
                 </div>
               )}
               <div className="cheering-modal-lyrics">
-                {parseChant(item.chant)}
+                {parseChant(item.chant, highlights)}
               </div>
             </div>
           </div>

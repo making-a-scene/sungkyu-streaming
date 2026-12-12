@@ -27,7 +27,6 @@ const LyricsPractice = () => (
                             <span className="cheering-item-title">Shine</span>
                         </div>
                         <div className="cheering-item-right">
-                            <span className="cheering-item-badge chorus">떼창곡</span>
                             <img src={process.env.PUBLIC_URL + '/arrow-icon.svg'} alt="" className="cheering-item-arrow" />
                         </div>
                     </Link>
