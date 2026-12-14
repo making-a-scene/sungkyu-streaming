@@ -10,6 +10,7 @@ const CRAWL_CRON = {
   path: '/api/crawl',
   schedule: '5 * * * *',
 };
+const VOTES_CRON = { path: '/api/crawl-votes', schedule: '0 * * * *' };
 
 function main() {
   const mode = process.argv[2];
@@ -21,7 +22,9 @@ function main() {
   const config = JSON.parse(fs.readFileSync(VERCEL_JSON_PATH, 'utf8'));
 
   if (mode === 'on') {
-    config.crons = [CRAWL_CRON];
+    const otherCrons = (config.crons || []).filter(cron =>
+      cron.path !== CRAWL_CRON.path && cron.path !== VOTES_CRON.path);
+    config.crons = [...otherCrons, CRAWL_CRON, VOTES_CRON];
   } else {
     delete config.crons;
   }
