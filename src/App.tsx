@@ -30,6 +30,7 @@ import LvFanEventEn from "./pages/LV/LvFanEventEn";
 import LvFanEventCh from "./pages/LV/LvFanEventCh";
 import LvFanEventJa from "./pages/LV/LvFanEventJa";
 import AdminLVBusan from "./pages/AdminLVBusan";
+import AdminVotes from "./pages/AdminVotes";
 
 // Main App Component
 function App() {
@@ -66,6 +67,7 @@ function App() {
                 <Route path="/lv4-ch" element={<LvFanEventCh />}/>
                 <Route path="/lv4-ja" element={<LvFanEventJa />}/>
                 <Route path="/admin/lvbusan" element={<AdminLVBusan />}/>
+                <Route path="/admin/votes" element={<AdminVotes />}/>
                 {/*<Route path="/event/memory" element={<TourMemoryForm />}/>*/}
                 {/*<Route path="/event/message" element={<MessageForm />}/>*/}
                 {/*<Route path="/event/album" element={<AlbumForm />}/>*/}

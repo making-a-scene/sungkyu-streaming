@@ -1,0 +1,29 @@
+.admin-votes { max-width: 1440px; }
+.votes-summary { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-bottom: 16px; }
+.votes-summary span { display: block; color: #aaa; font-size: 12px; margin-bottom: 8px; }
+.votes-summary strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.votes-filters { align-items: end; }
+.votes-filters label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #bbb; min-width: 0; }
+.votes-filters input, .votes-filters select { box-sizing: border-box; min-height: 38px; max-width: 100%; border: 1px solid #555; border-radius: 8px; padding: 8px; background: #1e1e1e; color: white; font: inherit; color-scheme: dark; }
+.votes-help { color: #aaa; font-size: 13px; line-height: 1.7; }
+.votes-table-scroll { overflow: auto; max-height: 70vh; border: 1px solid #444; border-radius: 12px; }
+.votes-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.votes-table caption { text-align: left; padding: 12px; color: #bbb; background: #262626; }
+.votes-table th, .votes-table td { padding: 14px 16px; min-width: 130px; box-sizing: border-box; border-bottom: 1px solid #444; border-right: 1px solid #393939; text-align: right; background: #262626; }
+.votes-table thead th { position: sticky; top: 0; z-index: 2; background: #363030; text-align: center; font-size: 12px; }
+.votes-table tr > :first-child { position: sticky; left: 0; min-width: 156px; background: #2e2e2e; text-align: left; z-index: 1; }
+.votes-table thead tr > :first-child { z-index: 3; background: #363030; }
+.votes-table tbody tr:hover > * { background: #333; }
+.votes-table small, .votes-delta { display: block; margin-top: 6px; color: #aaa; font-size: 12px; font-weight: 400; }
+.votes-delta.positive { color: #83d7ac; }
+.votes-delta.negative { color: #ff9696; }
+.admin-votes button:disabled { opacity: .5; cursor: default; }
+.admin-votes :focus-visible { outline: 2px solid #e3a7ad; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .votes-filters label { flex: 1 1 140px; }
+  .votes-summary { gap: 20px; }
+  .votes-summary strong { font-size: 16px; }
+  .votes-table th, .votes-table td { padding: 12px 10px; min-width: 118px; }
+  .votes-table tr > :first-child { min-width: 145px; }
+  .admin-votes .admin-toolbar { gap: 12px; flex-wrap: wrap; }
+}
