@@ -32,6 +32,7 @@
     "xlsx": "^0.18.5"
   },
   "scripts": {
+    "test:votes": "node --test scripts/test-votes.cjs",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
