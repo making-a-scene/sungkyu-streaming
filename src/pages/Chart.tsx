@@ -32,7 +32,8 @@ const MV_LIST: MVMeta[] = [
     { id: '6WNrmU5f8Gs', title: "[Official MV] 김성규 'Small Talk'", releasedAt: '2023-06-28', duration: '4:17' },
     { id: "ItuBFmafOJU", title: "김성규, 남우현 - Beautiful (사주왕 OST) [Music Video]", releasedAt: '2024-03-15', duration: '3:04' },
     { id: "AdOaQpwYx0c", title: "[Official Video] 김성규 (KIM SUNG KYU) 'Over It' Pre-Release", releasedAt: '2026-02-21', duration: '3:34' },
-    { id: "bK_1FZYO0pg", title: "[김성규 (KIM SUNG KYU) '널 떠올리면 (When I think about you)' MV\n", releasedAt: '2026-03-02', duration: '4:37' }
+    { id: "bK_1FZYO0pg", title: "[김성규 (KIM SUNG KYU) '널 떠올리면 (When I think about you)' MV\n", releasedAt: '2026-03-02', duration: '4:37' },
+    { id: "X5HTcDocEEE", title: "김성규 (KIM SUNG KYU) 'Break The Silence' Official Video", releasedAt: '2026-12-17', duration: '3:16' }
 ];
 
 type MVStatistics = {
