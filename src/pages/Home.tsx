@@ -37,7 +37,7 @@ const Home: React.FC = () => {
         <div className="home-bottom-group">
           <AnnouncementSection />
           <StreamingPills />
-          <StreamingCounter releaseKST={new Date('2026-03-02T18:00:00+09:00')} songName="널 떠올리면" />
+          <StreamingCounter releaseKST={new Date('2026-12-17T20:00:00+09:00')} songName="Break The Silence" />
           <RadioSchedule />
           <div className="home-guide-section">
             <h2 className="home-section-title">음원 총공 방법이 궁금하다면!</h2>
