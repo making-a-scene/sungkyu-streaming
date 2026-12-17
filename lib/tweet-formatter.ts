@@ -1,6 +1,6 @@
 import type { CrawlData } from './crawlers';
 
-const TITLE_SONG = '널 떠올리면';
+const TITLE_SONG = 'Break The Silence';
 
 function findTitleSongRank(
   chart: { chart_name: string; artist_ranks: { rank: number; title: string; artist: string }[] },
@@ -80,7 +80,7 @@ export function formatChartInTweet(current: CrawlData, previous: CrawlData | nul
 
   // Footer hashtags
   lines.push('');
-  lines.push('#김성규 #KIMSUNGKYU #OFFTHEMAP');
+  lines.push('#김성규 #KIMSUNGKYU #Break_The_Silence');
 
   return lines.join('\n');
 }
@@ -144,7 +144,7 @@ export function formatTweet(current: CrawlData, previous: CrawlData | null): str
 
   // Footer hashtags
   lines.push('');
-  lines.push('#김성규 #KIMSUNGKYU #OFFTHEMAP');
+  lines.push('#김성규 #KIMSUNGKYU #Break_The_Silence');
 
   return lines.join('\n');
 }
