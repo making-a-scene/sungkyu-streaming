@@ -14,16 +14,32 @@ const getDeviceType = (): DeviceType => {
     return 'windows';
 };
 
+const MELON_GROUPS = [
+    '604341455,601332981,33136336,36573056',
+    '604341455,601405271,601405270,601405272',
+    '604341455,601332981,601405273,3964349',
+    '604341455,601332981,5690596,3964349,602939762',
+];
+
+const VIBE_GROUPS = [
+    '110564978,100900428,43705382,65603275',
+    '110564978,101375600,101375599,101375601',
+    '110564978,100900428,101375602,3361722',
+    '110564978,100900428,5251972,3361722,107243478',
+];
+
+const VIBE_LINKS = VIBE_GROUPS.map(ids => `vibe://listen?version=3&trackIds=${ids}`);
+
 const PLATFORMS = [
     {
         name: '멜론',
         icon: '/assets/b8af7c06789987325e94b2ffdf106371ee381a1f.png',
         links: {
-            android: `melonapp://play?ctype=1&menuid=0&cid=604341455,601332981,33136336,36573056,604341455,601405271,601405270,601405272,604341455,601332981,601405273,3964349,604341455,601332981,5690596,3964349,602939762`,
-            ios: `melonapp://play/?ctype=1&menuid=0&cid=604341455,601332981,33136336,36573056,604341455,601405271,601405270,601405272,604341455,601332981,601405273,3964349,604341455,601332981,5690596,3964349,602939762`,
-            ipad: `melonipad://play/?ctype=1&menuid=0&cid=604341455,601332981,33136336,36573056,604341455,601405271,601405270,601405272,604341455,601332981,601405273,3964349,604341455,601332981,5690596,3964349,602939762`,
-            windows: `melonapp://play?cType=1&menuId=0&cList=604341455,601332981,33136336,36573056,604341455,601405271,601405270,601405272,604341455,601332981,601405273,3964349,604341455,601332981,5690596,3964349,602939762`,
-            mac: `melonplayer://play?menuid=0&cflag=1&cid=604341455,601332981,33136336,36573056,604341455,601405271,601405270,601405272,604341455,601332981,601405273,3964349,604341455,601332981,5690596,3964349,602939762`
+            android: MELON_GROUPS.map(ids => `melonapp://play?ctype=1&menuid=0&cid=${ids}`),
+            ios: `melonapp://play/?ctype=1&menuid=0&cid=${MELON_GROUPS.join(',')}`,
+            ipad: `melonipad://play/?ctype=1&menuid=0&cid=${MELON_GROUPS.join(',')}`,
+            windows: MELON_GROUPS.map(ids => `melonapp://play?cType=1&menuId=0&cList=${ids}`),
+            mac: MELON_GROUPS.map(ids => `melonplayer://play?menuid=0&cflag=1&cid=${ids}`)
         }
     },
     {
@@ -63,9 +79,9 @@ const PLATFORMS = [
         name: '바이브',
         icon: '/assets/eba6020c5e645ff8c96da96b2367bb65f6a57e25.png',
         links: {
-            android: `vibe://listen?version=3&trackIds=110564978,100900428,43705382,65603275,110564978,101375600,101375599,101375601,110564978,100900428,101375602,3361722,110564978,100900428,5251972,3361722,107243478`,
-            ios: `vibe://listen?version=3&trackIds=110564978,100900428,43705382,65603275,110564978,101375600,101375599,101375601,110564978,100900428,101375602,3361722,110564978,100900428,5251972,3361722,107243478`,
-            ipad: `vibe://listen?version=3&trackIds=110564978,100900428,43705382,65603275,110564978,101375600,101375599,101375601,110564978,100900428,101375602,3361722,110564978,100900428,5251972,3361722,107243478`,
+            android: VIBE_LINKS,
+            ios: VIBE_LINKS,
+            ipad: VIBE_LINKS,
             windows: null,
             mac: null,
         },
@@ -73,6 +89,10 @@ const PLATFORMS = [
 ];
 
 const StreamingPills: React.FC = () => {
+    const dialog = React.useRef<HTMLDialogElement>(null);
+    const [playlist, setPlaylist] = React.useState<{ name: string; links: string[] }>();
+    const [next, setNext] = React.useState(0);
+
     const handleClick = (platform: typeof PLATFORMS[number]) => {
         const device = getDeviceType();
         const link = platform.links[device];
@@ -85,6 +105,13 @@ const StreamingPills: React.FC = () => {
             return;
         }
 
+        if (Array.isArray(link)) {
+            setPlaylist({ name: platform.name, links: link });
+            setNext(0);
+            dialog.current?.showModal();
+            return;
+        }
+
         window.location.href = link;
     };
 
@@ -93,20 +120,49 @@ const StreamingPills: React.FC = () => {
             <h2 className="home-section-title">원클릭 스밍리스트</h2>
             <div className="streaming-pills-container">
                 {PLATFORMS.map((platform) => (
-                    <div
+                    <button type="button"
                         key={platform.name}
                         className="streaming-pill"
                         onClick={() => handleClick(platform)}
                     >
                         <img
                             src={process.env.PUBLIC_URL + platform.icon}
-                            alt={platform.name}
+                            alt=""
                             className="streaming-pill-icon"
                         />
                         <span className="streaming-pill-text">{platform.name}</span>
-                    </div>
+                    </button>
                 ))}
             </div>
+            <dialog
+                ref={dialog}
+                className="streaming-dialog"
+                aria-labelledby="streaming-title"
+                onClick={event => {
+                    if (event.target === event.currentTarget) dialog.current?.close();
+                }}
+            >
+                <div className="streaming-dialog-content">
+                    <button type="button" aria-label="닫기" onClick={() => dialog.current?.close()}>×</button>
+                    <h3 id="streaming-title">{playlist?.name} 원클릭 스밍리스트</h3>
+                    <p>1번부터 4번까지 순서대로 모두 눌러 주세요.</p>
+                    <div className="streaming-steps">
+                        {playlist?.links.map((href, index) => (
+                            <a
+                                key={href}
+                                href={href}
+                                aria-current={index === next ? 'step' : undefined}
+                                onClick={() => {
+                                    if (index === next) setNext(index + 1);
+                                }}
+                            >
+                                {index < next && <span aria-hidden="true">✓ </span>}
+                                원클릭 {index + 1}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </dialog>
         </div>
     );
 };
