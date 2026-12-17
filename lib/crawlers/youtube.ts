@@ -1,8 +1,6 @@
 import axios from 'axios';
 
-const MV_IDS = [
-  'AdOaQpwYx0c', 'bK_1FZYO0pg',
-];
+const MV_IDS = ['X5HTcDocEEE'];
 
 export interface YouTubeVideo {
   id: string;
