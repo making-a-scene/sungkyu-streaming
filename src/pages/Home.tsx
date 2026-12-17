@@ -7,13 +7,13 @@ import '../components/event/event.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import YoutubeBanner from '../components/YoutubeBanner';
-import ActionButtons from '../components/ActionButtons';
+// import ActionButtons from '../components/ActionButtons';
 import AnnouncementSection from '../components/AnnouncementSection';
 import StreamingPills from '../components/StreamingPills';
 import StreamingCounter from '../components/StreamingCounter';
 import RadioSchedule from '../components/RadioSchedule';
 import GuideGrid from '../components/GuideGrid';
-import LyricsPracticeCard from '../components/LyricsPracticeCard';
+// import LyricsPracticeCard from '../components/LyricsPracticeCard';
 
 const Home: React.FC = () => {
   return (
@@ -28,11 +28,11 @@ const Home: React.FC = () => {
             <span className="cheering-guide-text">응원법 · 떼창곡 가이드</span>
             <img src={process.env.PUBLIC_URL + '/arrow-icon.svg'} alt="" className="cheering-guide-icon" />
           </Link>
-          <LyricsPracticeCard />
-          <YoutubeBanner youtubeSrc="https://www.youtube.com/embed/bK_1FZYO0pg" />
-          <div className="home-countdown-section">
+          {/* <LyricsPracticeCard /> */}
+          <YoutubeBanner youtubeSrc="https://www.youtube.com/embed/X5HTcDocEEE?si=E-jiU0tzq1TBXRud" />
+          {/* <div className="home-countdown-section">
             <ActionButtons />
-          </div>
+          </div> */}
         </div>
         <div className="home-bottom-group">
           <AnnouncementSection />
