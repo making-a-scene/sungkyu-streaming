@@ -80,7 +80,7 @@ export function formatChartInTweet(current: CrawlData, previous: CrawlData | nul
 
   // Footer hashtags
   lines.push('');
-  lines.push('#김성규 #KIMSUNGKYU #Break_The_Silence');
+  lines.push('#김성규 #KIMSUNGKYU #BreakTheSilence');
 
   return lines.join('\n');
 }
@@ -144,7 +144,7 @@ export function formatTweet(current: CrawlData, previous: CrawlData | null): str
 
   // Footer hashtags
   lines.push('');
-  lines.push('#김성규 #KIMSUNGKYU #Break_The_Silence');
+  lines.push('#김성규 #KIMSUNGKYU #BreakTheSilence');
 
   return lines.join('\n');
 }
