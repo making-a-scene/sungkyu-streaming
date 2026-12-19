@@ -1,4 +1,4 @@
-import { buildVoteRows, kstDate, VoteSnapshot } from './voteHistory';
+import { buildVoteRows, comparisonInterval, kstDate, VoteSnapshot } from './voteHistory';
 
 const snapshot = (hour: number, entries: [string, number][]): VoteSnapshot => ({
   hour, updated_at: new Date(hour * 1000).toISOString(),
@@ -26,4 +26,16 @@ test('KST 자정의 첫 행도 전날 마지막 저장과 비교', () => {
   const filtered = rows.filter(row => kstDate(row.hour * 1000) === '2026-12-14');
   expect(filtered).toHaveLength(1);
   expect(filtered[0].cells.get('a')?.delta).toBe(5);
+});
+
+test('기존 정각 이력과 새 30분 이력을 구분하고 직전 기록 대비 증감을 계산한다', () => {
+  const rows = buildVoteRows([
+    snapshot(0, [['a', 10]]), snapshot(3600, [['a', 20]]),
+    snapshot(5400, [['a', 25]]), snapshot(10800, [['a', 40]]),
+  ]);
+  expect(rows).toHaveLength(4);
+  expect(rows[2].cells.get('a')?.delta).toBe(5);
+  expect(comparisonInterval(rows[2].hour - rows[2].previousHour!)).toBe('30분 전 대비');
+  expect(comparisonInterval(rows[3].hour - rows[3].previousHour!)).toBe('1시간 30분 전 대비');
+  expect(comparisonInterval(3600)).toBe('1시간 전 대비');
 });
