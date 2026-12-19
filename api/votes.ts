@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from 'redis';
-import { POLL_IDS, parseKstHour, voteKeys } from '../lib/votes';
+import { POLL_IDS, parseKstSlot, VOTE_INTERVAL_SECONDS, voteKeys } from '../lib/votes';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -25,15 +25,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (at !== undefined && (from !== undefined || to !== undefined)) throw new Error('Use at or from/to');
     if (to !== undefined && from === undefined) throw new Error('to requires from');
     if (typeof at === 'string') {
-      start = parseKstHour(at);
-      end = start + 3600;
+      start = parseKstSlot(at);
+      end = start + (at.length === 13 ? 3600 : VOTE_INTERVAL_SECONDS);
     } else if (typeof from === 'string') {
-      start = parseKstHour(from);
-      end = typeof to === 'string' ? parseKstHour(to) + 3600 : Math.floor(Date.now() / 1000) + 1;
+      start = parseKstSlot(from);
+      end = typeof to === 'string' ? parseKstSlot(to) + (to.length === 13 ? 3600 : VOTE_INTERVAL_SECONDS) : Math.floor(Date.now() / 1000) + 1;
       if (end <= start) throw new Error('Invalid range');
     }
   } catch {
-    return res.status(400).json({ error: 'Provide a valid pollId and KST hours (YYYY-MM-DDTHH); use at or from/to' });
+    return res.status(400).json({ error: 'Provide a valid pollId and KST time (YYYY-MM-DDTHH or YYYY-MM-DDTHH:mm, minutes 00/30); use at or from/to' });
   }
   const redis = createClient({ url: process.env.REDIS_URL, socket: { connectTimeout: 10000, reconnectStrategy: false } });
   redis.on('error', error => console.error('Vote Redis error:', error));

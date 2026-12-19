@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { voteSlotStart } from '../votes';
 
 const BASE_URL = 'https://bstageplus.com/svc/ranking-poll/api/v1/polls';
 
@@ -24,7 +25,7 @@ export interface VoteSnapshot {
   candidates: VoteCandidate[];
   updated_at: string;
   collected_at_ms: number;
-  hour: number;
+  hour: number; // 기존 이력과 호환되는 필드명. 값은 30분 구간 시작의 Unix 초.
 }
 
 const isCount = (value: unknown): value is number =>
@@ -75,7 +76,7 @@ export async function crawlBstage(pollId: string): Promise<VoteSnapshot> {
         pollStartAt: metadata.pollStartAt, pollEndAt: metadata.pollEndAt,
         aggregating: metadata.aggregating, totalCount: data.totalCount, totalPollCount, candidates,
         updated_at: new Date(collectedAt + 9 * 3600000).toISOString().replace('Z', '+09:00'),
-        collected_at_ms: collectedAt, hour: Math.floor(collectedAt / 3600000) * 3600,
+        collected_at_ms: collectedAt, hour: voteSlotStart(collectedAt),
       };
     }
     if (!data.candidates.content.length) throw new Error('Empty candidate page');
