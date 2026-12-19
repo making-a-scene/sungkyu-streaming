@@ -6,7 +6,7 @@
     },
     {
       "path": "/api/crawl-votes",
-      "schedule": "0 * * * *"
+      "schedule": "*/30 * * * *"
     }
   ]
 }

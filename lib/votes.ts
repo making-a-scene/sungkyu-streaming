@@ -6,6 +6,11 @@ export const POLL_IDS = [
 ] as const;
 
 export const RETENTION_SECONDS = 30 * 24 * 60 * 60;
+export const VOTE_INTERVAL_SECONDS = 30 * 60;
+
+export function voteSlotStart(ms: number): number {
+  return Math.floor(ms / (VOTE_INTERVAL_SECONDS * 1000)) * VOTE_INTERVAL_SECONDS;
+}
 
 export function voteKeys(id: string) {
   return { latest: `votes:bstage:${id}:latest`, history: `votes:bstage:${id}:history` };
@@ -20,7 +25,14 @@ export function parseKstHour(value: string): number {
   return ms / 1000;
 }
 
-// 같은 시간의 재시도는 교체하고, 늦게 완료된 이전 요청은 최신값을 덮어쓰지 않는다.
+// 시간만 지정한 기존 조회도 지원한다. 분을 지정하면 정각·30분만 허용한다.
+export function parseKstSlot(value: string): number {
+  if (value.length === 13) return parseKstHour(value);
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:(00|30)$/.test(value)) throw new Error('Invalid slot');
+  return parseKstHour(value.slice(0, 13)) + Number(value.slice(14)) * 60;
+}
+
+// 같은 30분 구간의 재시도는 교체하고, 늦게 완료된 이전 요청은 최신값을 덮어쓰지 않는다.
 export const SAVE_VOTE_SNAPSHOT = `
 local previous = redis.call('GET', KEYS[1])
 if previous then

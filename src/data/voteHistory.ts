@@ -13,7 +13,7 @@ export interface VoteCandidate {
 }
 
 export interface VoteSnapshot {
-  hour: number;
+  hour: number; // 30분 구간 시작의 Unix 초. 기존 정각 이력도 같은 필드로 읽는다.
   updated_at: string;
   totalPollCount: number;
   candidates: VoteCandidate[];
@@ -25,6 +25,13 @@ export function kstDate(ms: number) {
 
 export function kstTime(ms: number) {
   return new Date(ms + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ');
+}
+
+export function comparisonInterval(seconds: number) {
+  const minutes = seconds / 60;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return `${hours ? `${hours}시간` : ''}${hours && rest ? ' ' : ''}${rest ? `${rest}분` : ''} 전 대비`;
 }
 
 // 먼저 전체 이력에서 증감을 계산한 뒤 날짜로 거른다. 첫 행도 이전 날짜와 비교할 수 있다.

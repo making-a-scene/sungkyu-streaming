@@ -10,7 +10,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const axios = require('axios');
 const { crawlBstage } = require('../lib/crawlers/bstage.ts');
-const { parseKstHour } = require('../lib/votes.ts');
+const { parseKstHour, parseKstSlot, voteSlotStart } = require('../lib/votes.ts');
 const votes = require('../api/votes.ts').default;
 const crawl = require('../api/crawl-votes.ts').default;
 const redisModule = require('redis');
@@ -38,6 +38,8 @@ test('KST 시간 변환 및 잘못된 날짜 거절', () => {
 
 test('후보 전체 페이지 수집, 0표와 원본 순위 보존', async () => {
   const original = axios.get;
+  const originalNow = Date.now;
+  Date.now = () => Date.parse('2026-12-19T15:35:12+09:00');
   const requests = [];
   const replies = [metadata, page([candidate('a', 10)], true, 2), page([candidate('b')], false, 2)];
   axios.get = async (url, options) => { requests.push({ url, options }); return { data: replies.shift() }; };
@@ -48,8 +50,20 @@ test('후보 전체 페이지 수집, 0표와 원본 순위 보존', async () =>
     assert.equal(result.candidates[1].rank, -1);
     assert.equal(requests[2].options.params.cursor, 'a');
     assert.equal(Date.parse(result.updated_at), result.collected_at_ms);
-    assert.equal(result.hour % 3600, 0);
-  } finally { axios.get = original; }
+    assert.equal(result.hour, parseKstSlot('2026-12-19T15:30'));
+  } finally { axios.get = original; Date.now = originalNow; }
+});
+
+test('정각과 30분은 다른 저장 구간이며 구간 내 재시도는 같은 점수를 사용한다', () => {
+  const start = Date.parse('2026-12-19T23:00:00+09:00');
+  assert.equal(voteSlotStart(start + 1799999), start / 1000);
+  assert.equal(voteSlotStart(start + 1800000), start / 1000 + 1800);
+  assert.equal(voteSlotStart(start + 3599999), start / 1000 + 1800);
+  assert.equal(voteSlotStart(start + 3600000), parseKstSlot('2026-12-20T00:00'));
+  assert.equal(parseKstSlot('2026-12-19T23'), parseKstSlot('2026-12-19T23:00'));
+  for (const value of ['2026-12-19T23:15', '2026-02-30T23:30', '2026-12-19T24:00']) {
+    assert.throws(() => parseKstSlot(value));
+  }
 });
 
 test('비공개·누락·중복·불완전 후보와 HTML 응답은 저장용 결과를 만들지 않는다', async () => {
@@ -160,7 +174,18 @@ test('시간별 조회의 상한은 다음 시간 시작을 제외하고 연결 
     } }, rangeRes);
     assert.equal(rangeRes.body.count, 1);
     assert.equal(ranges[1][2], ranges[0][2]);
-    assert.equal(destroyed, 2);
+    const halfHour = response();
+    await votes({ method: 'GET', query: { pollId: POLL_IDS[0], at: '2026-12-14T15:30' } }, halfHour);
+    assert.equal(halfHour.code, 200);
+    assert.equal(ranges[2][1], parseKstSlot('2026-12-14T15:30'));
+    assert.equal(ranges[2][2], `(${parseKstSlot('2026-12-14T16:00')}`);
+    const halfRange = response();
+    await votes({ method: 'GET', query: {
+      pollId: POLL_IDS[0], from: '2026-12-14T15:00', to: '2026-12-14T15:00',
+    } }, halfRange);
+    assert.equal(halfRange.code, 200);
+    assert.equal(ranges[3][2], `(${parseKstSlot('2026-12-14T15:30')}`);
+    assert.equal(destroyed, 4);
   } finally {
     redisModule.createClient = originalCreate;
     if (originalUrl === undefined) delete process.env.REDIS_URL;
