@@ -25,7 +25,7 @@ export interface VoteSnapshot {
   candidates: VoteCandidate[];
   updated_at: string;
   collected_at_ms: number;
-  hour: number; // 기존 이력과 호환되는 필드명. 값은 30분 구간 시작의 Unix 초.
+  hour: number; // 기존 이력과 호환되는 필드명. 값은 10분 구간 시작의 Unix 초.
 }
 
 const isCount = (value: unknown): value is number =>

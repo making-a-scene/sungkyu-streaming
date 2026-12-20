@@ -14,7 +14,7 @@ export default function VoteHistoryTable({ rows, candidates }: {
 }) {
   return <div className="votes-table-scroll" role="region" aria-label="시간별 득표수 표" tabIndex={0}>
     <table className="votes-table">
-      <caption>30분 단위 누적 득표수 · 아래 숫자는 직전 저장 시점 대비 증감 (KST)</caption>
+      <caption>10분 단위 누적 득표수 · 아래 숫자는 직전 저장 시점 대비 증감 (KST)</caption>
       <thead><tr><th scope="col">집계 시간</th><th scope="col">전체 득표수</th>
         {candidates.map(candidate => <th key={candidate.id} scope="col">{candidate.title}</th>)}
       </tr></thead>

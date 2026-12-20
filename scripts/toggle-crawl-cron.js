@@ -10,7 +10,7 @@ const CRAWL_CRON = {
   path: '/api/crawl',
   schedule: '5 * * * *',
 };
-const VOTES_CRON = { path: '/api/crawl-votes', schedule: '*/30 * * * *' };
+const VOTES_CRON = { path: '/api/crawl-votes', schedule: '*/10 * * * *' };
 
 function main() {
   const mode = process.argv[2];
