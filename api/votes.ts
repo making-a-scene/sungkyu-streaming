@@ -33,7 +33,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (end <= start) throw new Error('Invalid range');
     }
   } catch {
-    return res.status(400).json({ error: 'Provide a valid pollId and KST time (YYYY-MM-DDTHH or YYYY-MM-DDTHH:mm, minutes 00/30); use at or from/to' });
+    return res.status(400).json({ error: 'Provide a valid pollId and KST time (YYYY-MM-DDTHH or YYYY-MM-DDTHH:mm, minutes 00/10/20/30/40/50); use at or from/to' });
   }
   const redis = createClient({ url: process.env.REDIS_URL, socket: { connectTimeout: 10000, reconnectStrategy: false } });
   redis.on('error', error => console.error('Vote Redis error:', error));
