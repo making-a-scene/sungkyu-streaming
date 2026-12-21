@@ -3,6 +3,10 @@
     {
       "path": "/api/crawl",
       "schedule": "5 * * * *"
+    },
+    {
+      "path": "/api/crawl-votes",
+      "schedule": "*/30 * * * *"
     }
   ]
 }

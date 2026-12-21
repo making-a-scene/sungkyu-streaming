@@ -32,10 +32,14 @@
     "xlsx": "^0.18.5"
   },
   "scripts": {
+    "test:tweets": "node --test scripts/test-tweet-formatter.cjs",
+    "test:votes": "node --test scripts/test-votes.cjs",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "cron:on": "node scripts/toggle-crawl-cron.js on",
+    "cron:off": "node scripts/toggle-crawl-cron.js off"
   },
   "eslintConfig": {
     "extends": [

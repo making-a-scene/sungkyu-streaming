@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from 'redis';
 import { crawlAll, type CrawlData } from '../lib/crawlers';
-import { formatTweet, formatChartInTweet } from '../lib/tweet-formatter';
+import { formatChartInTweet } from '../lib/tweet-formatter';
 import { postTweet } from '../lib/twitter';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

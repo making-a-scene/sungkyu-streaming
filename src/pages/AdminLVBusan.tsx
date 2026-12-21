@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import ImagePopup from '../components/ImagePopup';
+import AdminLogin from '../components/AdminLogin';
 import './admin.css';
 import {
   TOUR_CITIES,
@@ -252,7 +253,6 @@ const DetailView: React.FC<{
 };
 
 const AdminLVBusan: React.FC = () => {
-  const [password, setPassword] = useState('');
   const [token, setToken] = useState<string | null>(null);
   const [activeType, setActiveType] = useState<EventFormType>('message');
   const [submissions, setSubmissions] = useState<EventSubmission[]>([]);
@@ -287,7 +287,7 @@ const AdminLVBusan: React.FC = () => {
     }
   };
 
-  const handleLogin = async () => {
+  const handleLogin = async (password: string) => {
     if (!password) return;
     const ok = await load(activeType, password);
     if (ok) setToken(password);
@@ -342,26 +342,7 @@ const AdminLVBusan: React.FC = () => {
   };
 
   if (!token) {
-    return (
-      <div className="admin-login">
-        <div className="admin-login-box">
-          <h1>제출 관리</h1>
-          <p>관리자 비밀번호를 입력하세요.</p>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-            placeholder="비밀번호"
-            autoFocus
-          />
-          <button onClick={handleLogin} disabled={loading || !password}>
-            {loading ? '확인 중…' : '로그인'}
-          </button>
-          {error && <p className="admin-error">{error}</p>}
-        </div>
-      </div>
-    );
+    return <AdminLogin title="제출 관리" loading={loading} error={error} onLogin={handleLogin} />;
   }
 
   // 항목별 제출 건수 집계 (한 제출이 같은 항목을 여러 번 담아도 1건으로 계산)
@@ -406,7 +387,6 @@ const AdminLVBusan: React.FC = () => {
           className="admin-logout"
           onClick={() => {
             setToken(null);
-            setPassword('');
             setSubmissions([]);
           }}
         >
