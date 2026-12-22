@@ -39,3 +39,14 @@ test('기존 정각 이력과 새 30분 이력을 구분하고 직전 기록 대
   expect(comparisonInterval(rows[3].hour - rows[3].previousHour!)).toBe('1시간 30분 전 대비');
   expect(comparisonInterval(3600)).toBe('1시간 전 대비');
 });
+
+test('기존 정각·30분 이력 다음의 10분 기록을 별도 행으로 비교한다', () => {
+  const rows = buildVoteRows([
+    snapshot(0, [['a', 10]]), snapshot(1800, [['a', 20]]),
+    snapshot(2400, [['a', 25]]), snapshot(3000, [['a', 28]]),
+  ]);
+  expect(rows).toHaveLength(4);
+  expect(rows[2].cells.get('a')?.delta).toBe(5);
+  expect(rows[3].cells.get('a')?.delta).toBe(3);
+  expect(comparisonInterval(rows[2].hour - rows[2].previousHour!)).toBe('10분 전 대비');
+});

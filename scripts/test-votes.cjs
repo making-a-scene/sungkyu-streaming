@@ -39,7 +39,7 @@ test('KST 시간 변환 및 잘못된 날짜 거절', () => {
 test('후보 전체 페이지 수집, 0표와 원본 순위 보존', async () => {
   const original = axios.get;
   const originalNow = Date.now;
-  Date.now = () => Date.parse('2026-12-19T15:35:12+09:00');
+  Date.now = () => Date.parse('2026-12-19T15:45:12+09:00');
   const requests = [];
   const replies = [metadata, page([candidate('a', 10)], true, 2), page([candidate('b')], false, 2)];
   axios.get = async (url, options) => { requests.push({ url, options }); return { data: replies.shift() }; };
@@ -50,17 +50,22 @@ test('후보 전체 페이지 수집, 0표와 원본 순위 보존', async () =>
     assert.equal(result.candidates[1].rank, -1);
     assert.equal(requests[2].options.params.cursor, 'a');
     assert.equal(Date.parse(result.updated_at), result.collected_at_ms);
-    assert.equal(result.hour, parseKstSlot('2026-12-19T15:30'));
+    assert.equal(result.hour, parseKstSlot('2026-12-19T15:40'));
   } finally { axios.get = original; Date.now = originalNow; }
 });
 
-test('정각과 30분은 다른 저장 구간이며 구간 내 재시도는 같은 점수를 사용한다', () => {
+test('10분마다 다른 저장 구간이며 구간 내 재시도는 같은 점수를 사용한다', () => {
   const start = Date.parse('2026-12-19T23:00:00+09:00');
-  assert.equal(voteSlotStart(start + 1799999), start / 1000);
-  assert.equal(voteSlotStart(start + 1800000), start / 1000 + 1800);
-  assert.equal(voteSlotStart(start + 3599999), start / 1000 + 1800);
+  assert.equal(voteSlotStart(start + 599999), start / 1000);
+  assert.equal(voteSlotStart(start + 600000), start / 1000 + 600);
+  assert.equal(voteSlotStart(start + 3599999), start / 1000 + 3000);
   assert.equal(voteSlotStart(start + 3600000), parseKstSlot('2026-12-20T00:00'));
   assert.equal(parseKstSlot('2026-12-19T23'), parseKstSlot('2026-12-19T23:00'));
+  for (const minute of ['00', '10', '20', '30', '40', '50']) {
+    const slot = parseKstSlot(`2026-12-19T23:${minute}`);
+    assert.equal(slot, start / 1000 + Number(minute) * 60);
+    assert.equal(voteSlotStart(slot * 1000 + 599999), slot);
+  }
   for (const value of ['2026-12-19T23:15', '2026-02-30T23:30', '2026-12-19T24:00']) {
     assert.throws(() => parseKstSlot(value));
   }
@@ -178,13 +183,13 @@ test('시간별 조회의 상한은 다음 시간 시작을 제외하고 연결 
     await votes({ method: 'GET', query: { pollId: POLL_IDS[0], at: '2026-12-14T15:30' } }, halfHour);
     assert.equal(halfHour.code, 200);
     assert.equal(ranges[2][1], parseKstSlot('2026-12-14T15:30'));
-    assert.equal(ranges[2][2], `(${parseKstSlot('2026-12-14T16:00')}`);
+    assert.equal(ranges[2][2], `(${parseKstSlot('2026-12-14T15:40')}`);
     const halfRange = response();
     await votes({ method: 'GET', query: {
       pollId: POLL_IDS[0], from: '2026-12-14T15:00', to: '2026-12-14T15:00',
     } }, halfRange);
     assert.equal(halfRange.code, 200);
-    assert.equal(ranges[3][2], `(${parseKstSlot('2026-12-14T15:30')}`);
+    assert.equal(ranges[3][2], `(${parseKstSlot('2026-12-14T15:10')}`);
     assert.equal(destroyed, 4);
   } finally {
     redisModule.createClient = originalCreate;

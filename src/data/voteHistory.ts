@@ -13,7 +13,7 @@ export interface VoteCandidate {
 }
 
 export interface VoteSnapshot {
-  hour: number; // 30분 구간 시작의 Unix 초. 기존 정각 이력도 같은 필드로 읽는다.
+  hour: number; // 10분 구간 시작의 Unix 초. 기존 정각 이력도 같은 필드로 읽는다.
   updated_at: string;
   totalPollCount: number;
   candidates: VoteCandidate[];
