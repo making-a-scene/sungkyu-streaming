@@ -1,12 +1,13 @@
 import type { CrawlData } from './crawlers';
 
 const TITLE_SONG = 'Break The Silence';
+const TWEET_ARTIST = '김성규';
 
 function findTitleSongRank(
-  chart: { chart_name: string; artist_ranks: { rank: number; title: string; artist: string }[] },
+    chart: { chart_name: string; artist_ranks: { rank: number; title: string; artist: string }[] },
 ): number | null {
   const entry = chart.artist_ranks.find(
-    (e) => e.title.toLowerCase().includes(TITLE_SONG.toLowerCase()),
+      (e) => e.artist.includes(TWEET_ARTIST) && e.title.toLowerCase().includes(TITLE_SONG.toLowerCase()),
   );
   return entry ? entry.rank : null;
 }
@@ -83,7 +84,7 @@ export function formatTweet(current: CrawlData, previous: CrawlData | null): str
 
   // YouTube MV view count
   const titleVideo = current.youtube?.find((v) =>
-    v.title.toLowerCase().includes(TITLE_SONG.toLowerCase()),
+      v.title.toLowerCase().includes(TITLE_SONG.toLowerCase()),
   );
   if (titleVideo && Number.isFinite(titleVideo.viewCount)) {
     let mvLine = `MV ${formatViewCount(titleVideo.viewCount)}회`;
