@@ -1,16 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
-}
+import { albumInfo, type ChartEntry, type ChartResult } from './chart';
 
 const HEADERS = {
   'User-Agent':
@@ -29,10 +19,16 @@ async function fetchMelonChart(url: string): Promise<ChartEntry[]> {
   const chart: ChartEntry[] = [];
 
   $('.service_list_song tr.lst50, .service_list_song tr.lst100').each((i, el) => {
-    const title = $(el).find('.rank01 span a').first().text().trim();
-    const artist = $(el).find('.rank02 span a').first().text().trim();
+    const row = $(el);
+    const title = row.find('.rank01 span a').first().text().trim();
+    const artist = row.find('.rank02 span a').first().text().trim();
     if (title && artist) {
-      chart.push({ rank: i + 1, title, artist });
+      chart.push({
+        rank: i + 1,
+        title,
+        artist,
+        ...albumInfo(row.find('.rank03 a').first().text(), row.find('a.image_typeAll img').attr('src')),
+      });
     }
   });
 

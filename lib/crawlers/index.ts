@@ -4,17 +4,9 @@ import { crawlBugs } from './bugs';
 import { crawlFlo } from './flo';
 import { crawlVibe } from './vibe';
 import { crawlYouTube, type YouTubeVideo } from './youtube';
+import type { ChartResult } from './chart';
 
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-export interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
-}
+export type { ChartResult } from './chart';
 
 export interface CrawlData {
   updated_at: string;

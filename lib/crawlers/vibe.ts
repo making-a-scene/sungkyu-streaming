@@ -1,14 +1,10 @@
 import axios from 'axios';
+import { albumInfo, type ChartEntry, type ChartResult } from './chart';
 
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
+interface VibeTrack {
+  trackTitle: string;
+  artists: { artistName: string }[];
+  album?: { albumTitle?: string; imageUrl?: string };
 }
 
 const HEADERS = {
@@ -25,11 +21,12 @@ const VIBE_CHARTS = [
 async function fetchVibeChart(url: string): Promise<ChartEntry[]> {
   const { data } = await axios.get(url, { headers: HEADERS });
 
-  const tracks = data.response.result.chart.items.tracks;
-  const chart: ChartEntry[] = tracks.map((item: any, i: number) => ({
+  const tracks: VibeTrack[] = data.response.result.chart.items.tracks;
+  const chart: ChartEntry[] = tracks.map((item, i) => ({
     rank: i + 1,
     title: item.trackTitle,
     artist: item.artists[0].artistName,
+    ...albumInfo(item.album?.albumTitle, item.album?.imageUrl),
   }));
 
   return chart;

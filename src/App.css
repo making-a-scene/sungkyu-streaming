@@ -1446,6 +1446,7 @@ body {
 
 .chart-card-songs {
   margin-top: 16px;
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1464,6 +1465,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .chart-song-left {
@@ -1476,14 +1478,23 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 4px;
+  background-color: #3e3e3e;
   object-fit: cover;
   flex-shrink: 0;
+}
+
+.chart-song-art-placeholder {
+  display: grid;
+  place-items: center;
+  color: #aaa;
+  font-size: 18px;
 }
 
 .chart-song-info {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  overflow-wrap: anywhere;
 }
 
 .chart-song-title {

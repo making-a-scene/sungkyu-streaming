@@ -1,11 +1,8 @@
 import React from 'react';
+import type { ChartEntry } from '../data/charts';
 import '../App.css';
 
-// 현재 앨범 정보 (신곡 발매 시 여기만 변경)
-const CURRENT_ALBUM = {
-    name: 'Break The Silence',
-    art: '/break-the-silence-cover.jpg',
-};
+export type { ChartEntry } from '../data/charts';
 
 // 차트명 키워드 → 플랫폼 아이콘
 const PLATFORM_ICONS: [string, string][] = [
@@ -38,10 +35,19 @@ function displayChartName(name: string): string {
     return CHART_NAME_MAP[name] ?? name;
 }
 
-export interface ChartEntry {
-    rank: number;
-    title: string;
-    artist: string;
+function AlbumArt({ song }: { song: ChartEntry }) {
+    const [failed, setFailed] = React.useState(false);
+    if (!song.albumArt || failed) {
+        return <span className="chart-song-art chart-song-art-placeholder" aria-hidden="true">♪</span>;
+    }
+    return (
+        <img
+            className="chart-song-art"
+            src={song.albumArt}
+            alt={song.albumName || song.title}
+            onError={() => setFailed(true)}
+        />
+    );
 }
 
 interface ChartCardProps {
@@ -61,11 +67,18 @@ function formatTime(dt: string): string {
 const ChartCard: React.FC<ChartCardProps> = ({ chartName, songs, updatedAt, prevSongs }) => {
     const icon = getPlatformIcon(chartName);
 
-    const getRankChange = (title: string, currentRank: number): number | null => {
-        if (!prevSongs) return null;
-        const prev = prevSongs.find(s => s.title === title);
-        if (!prev) return null;
-        return prev.rank - currentRank;
+    const getRankChange = (song: ChartEntry): number | null => {
+        const sameTitle = (s: ChartEntry) => s.title === song.title && s.artist === song.artist;
+        const matches = prevSongs?.filter(sameTitle);
+        if (!matches?.length) return null;
+
+        const sameAlbum = matches.find(s => s.albumName && s.albumName === song.albumName);
+        if (sameAlbum) return sameAlbum.rank - song.rank;
+
+        // 앨범 정보가 없는 이력은 양쪽에서 곡을 하나로 특정할 수 있을 때만 비교한다.
+        if (matches.length !== 1 || songs.filter(sameTitle).length !== 1) return null;
+        const [prev] = matches;
+        return prev.albumName && song.albumName ? null : prev.rank - song.rank;
     };
 
     return (
@@ -78,16 +91,16 @@ const ChartCard: React.FC<ChartCardProps> = ({ chartName, songs, updatedAt, prev
                 <span className="chart-card-time">{formatTime(updatedAt)}</span>
             </div>
             {songs.length > 0 ? (
-                <div className="chart-card-songs">
+                <ul className="chart-card-songs">
                     {songs.map(song => {
-                        const change = getRankChange(song.title, song.rank);
+                        const change = getRankChange(song);
                         return (
-                            <div className="chart-song-entry" key={`${song.title}-${song.rank}`}>
+                            <li className="chart-song-entry" key={`${song.title}-${song.rank}`}>
                                 <div className="chart-song-left">
-                                    <img src={CURRENT_ALBUM.art} alt={song.title} className="chart-song-art" />
+                                    <AlbumArt key={song.albumArt} song={song} />
                                     <div className="chart-song-info">
                                         <span className="chart-song-title">{song.title}</span>
-                                        <span className="chart-song-album">{CURRENT_ALBUM.name}</span>
+                                        {song.albumName && <span className="chart-song-album">{song.albumName}</span>}
                                     </div>
                                 </div>
                                 <div className="chart-song-rank">
@@ -98,10 +111,10 @@ const ChartCard: React.FC<ChartCardProps> = ({ chartName, songs, updatedAt, prev
                                         </span>
                                     )}
                                 </div>
-                            </div>
+                            </li>
                         );
                     })}
-                </div>
+                </ul>
             ) : (
                 <div className="chart-card-empty">차트 아웃</div>
             )}

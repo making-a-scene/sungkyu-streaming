@@ -1,12 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import ChartCard, { type ChartEntry } from './ChartCard';
+import ChartCard from './ChartCard';
+import type { ChartEntry, ChartResult } from '../data/charts';
 import '../App.css';
-
-interface ChartResult {
-    chart_name: string;
-    artist_ranks: ChartEntry[];
-}
 
 interface CrawlData {
     updated_at: string;

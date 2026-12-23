@@ -1,16 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
-}
+import { albumInfo, type ChartEntry, type ChartResult } from './chart';
 
 const HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
@@ -22,17 +12,13 @@ async function fetchGeniePage(page: number): Promise<ChartEntry[]> {
   const $ = cheerio.load(html);
   const chart: ChartEntry[] = [];
 
-  const table = $('table.list-wrap');
-  const titles = table.find('a.title.ellipsis');
-  const artists = table.find('a.artist.ellipsis');
-
-  titles.each((j, el) => {
-    const title = $(el).text().trim();
-    const artist = $(artists[j]).text().trim();
+  $('table.list-wrap a.title.ellipsis').each((j, el) => {
+    const row = $(el).closest('tr');
     chart.push({
       rank: (page - 1) * 50 + j + 1,
-      title,
-      artist,
+      title: $(el).text().trim(),
+      artist: row.find('a.artist.ellipsis').first().text().trim(),
+      ...albumInfo(row.find('a.albumtitle').first().text(), row.find('a.cover img').attr('src')),
     });
   });
 

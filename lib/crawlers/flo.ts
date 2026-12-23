@@ -1,14 +1,13 @@
 import axios from 'axios';
+import { albumInfo, type ChartEntry, type ChartResult } from './chart';
 
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
+interface FloTrack {
+  name: string;
+  artistList: { name: string }[];
+  album?: {
+    title?: string;
+    imgList?: { size: number; url: string }[];
+  };
 }
 
 export async function crawlFlo(artist: string): Promise<ChartResult> {
@@ -16,12 +15,19 @@ export async function crawlFlo(artist: string): Promise<ChartResult> {
     'https://www.music-flo.com/api/display/v1/browser/chart/1/track/list?size=100'
   );
 
-  const trackList = data.data.trackList;
-  const chart: ChartEntry[] = trackList.map((track: any, i: number) => ({
-    rank: i + 1,
-    title: track.name,
-    artist: track.artistList[0].name,
-  }));
+  const trackList: FloTrack[] = data.data.trackList;
+  const chart: ChartEntry[] = trackList.map((track, i) => {
+    const imgList = track.album?.imgList;
+    const images = Array.isArray(imgList) ? imgList : [];
+    const cover = images.find(image => image?.size === 140 && image.url)
+      ?? images.find(image => image?.url);
+    return {
+      rank: i + 1,
+      title: track.name,
+      artist: track.artistList[0].name,
+      ...albumInfo(track.album?.title, cover?.url),
+    };
+  });
 
   return {
     chart_name: '플로',

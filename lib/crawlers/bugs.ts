@@ -1,16 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
-}
+import { albumInfo, type ChartEntry, type ChartResult } from './chart';
 
 const HEADERS = {
   'User-Agent':
@@ -24,13 +14,14 @@ export async function crawlBugs(artist: string): Promise<ChartResult> {
   const $ = cheerio.load(html);
   const chart: ChartEntry[] = [];
 
-  const titles = $('p.title');
-  const artists = $('p.artist');
-
-  titles.each((i, el) => {
-    const title = $(el).text().trim().split('\n')[0];
-    const artistName = $(artists[i]).text().trim().split('\n')[0];
-    chart.push({ rank: i + 1, title, artist: artistName });
+  $('p.title').each((i, el) => {
+    const row = $(el).closest('tr');
+    chart.push({
+      rank: i + 1,
+      title: $(el).text().trim().split('\n')[0],
+      artist: row.find('p.artist').first().text().trim().split('\n')[0],
+      ...albumInfo(row.find('a.album').first().text(), row.find('a.thumbnail img').attr('src')),
+    });
   });
 
   return {
