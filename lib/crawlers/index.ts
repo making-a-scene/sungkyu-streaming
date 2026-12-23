@@ -4,7 +4,7 @@ import { crawlBugs } from './bugs';
 import { crawlFlo } from './flo';
 import { crawlVibe } from './vibe';
 import { crawlYouTube, type YouTubeVideo } from './youtube';
-import type { ChartResult } from './chart';
+import type { ArtistFilter, ChartResult } from './chart';
 
 export type { ChartResult } from './chart';
 
@@ -25,14 +25,14 @@ function toKSTString(): string {
   });
 }
 
-export async function crawlAll(artist = '김성규'): Promise<CrawlData> {
+export async function crawlAll(artists?: ArtistFilter): Promise<CrawlData> {
   const [chartResults, youtube] = await Promise.all([
     Promise.allSettled([
-      crawlMelon(artist),
-      crawlGenie(artist),
-      crawlBugs(artist),
-      crawlFlo(artist),
-      crawlVibe(artist),
+      crawlMelon(artists),
+      crawlGenie(artists),
+      crawlBugs(artists),
+      crawlFlo(artists),
+      crawlVibe(artists),
     ]),
     crawlYouTube().catch(() => [] as YouTubeVideo[]),
   ]);

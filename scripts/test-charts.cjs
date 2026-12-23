@@ -15,10 +15,63 @@ const { crawlGenie } = require('../lib/crawlers/genie.ts');
 const { crawlBugs } = require('../lib/crawlers/bugs.ts');
 const { crawlFlo } = require('../lib/crawlers/flo.ts');
 const { crawlVibe } = require('../lib/crawlers/vibe.ts');
+const { crawlAll } = require('../lib/crawlers/index.ts');
 
 const artist = '김성규';
 const albumArt = 'https://example.com/27.jpg';
 const song = { title: 'Kontrol', artist, albumName: '27', albumArt };
+
+test('기본 수집은 공동 가수 전체에서 김성규 또는 인피니트를 찾아 차트별로 한 번씩 저장한다', async t => {
+  const rows = [
+    { title: '김성규와 인피니트', names: ['다른 가수'] },
+    { title: '눈이 내리면', names: ['김용준', '김성규'] },
+    { title: '우리의 계절', names: ['인피니트 (INFINITE)'] },
+    { title: '합동 무대', names: ['김성규', '인피니트'] },
+    { title: '협업', names: ['다른 가수', '인피니트'] },
+  ];
+  const melon = rows.map(({ title, names }) => {
+    const links = names.map(name => `<a>${name}</a>`).join(', ');
+    return `<tr class="lst50"><td><div class="rank01"><span><a>${title}</a></span></div>
+      <div class="rank02">${links}<span class="checkEllipsis">${links}</span></div></td></tr>`;
+  }).join('');
+  const genie = rows.map(({ title, names }) => `<tr><td>
+    <a class="title ellipsis">${title}</a><a class="artist ellipsis">${names.join(' &amp; ')}</a>
+  </td></tr>`).join('');
+  const bugs = rows.map(({ title, names }) => {
+    const list = names.map((name, i) => `${name}||${name}||${i}||OK`).join('\\\\n');
+    const more = names.length > 1 ? `<a class="more"
+      onclick="bugs.layermenu.openMultiArtistSearchResultPopLayer(this, '${list}', ''); return false;">
+      ${names[0]}</a>` : '';
+    return `<tr><td><p class="title">${title}</p><p class="artist"><a>${names[0]}</a>${more}</p></td></tr>`;
+  }).join('');
+  const trackList = rows.map(({ title, names }) => ({
+    name: title, artistList: names.map(name => ({ name })),
+  }));
+  const tracks = rows.map(({ title, names }) => ({
+    trackTitle: title, artists: names.map(artistName => ({ artistName })),
+  }));
+  t.mock.method(axios, 'get', async url => {
+    if (url.includes('melon.com')) return { data: `<table class="service_list_song">${melon}</table>` };
+    if (url.includes('genie.co.kr')) {
+      return { data: url.endsWith('pg=1') ? `<table class="list-wrap">${genie}</table>` : '' };
+    }
+    if (url.includes('bugs.co.kr')) return { data: `<table>${bugs}</table>` };
+    if (url.includes('music-flo.com')) return { data: { data: { trackList } } };
+    if (url.includes('naver.com')) return { data: { response: { result: { chart: { items: { tracks } } } } } };
+    return { data: { items: [] } };
+  });
+
+  const { charts } = await crawlAll();
+  assert.equal(charts.length, 8);
+  for (const chart of charts) {
+    const separator = chart.chart_name.startsWith('지니') ? ' & ' : ', ';
+    assert.deepEqual(
+      chart.artist_ranks.map(({ rank, title, artist }) => ({ rank, title, artist })),
+      rows.slice(1).map(({ title, names }, i) => ({ rank: i + 2, title, artist: names.join(separator) })),
+      chart.chart_name,
+    );
+  }
+});
 
 test('멜론 세 차트에서 같은 행의 앨범 정보를 읽고 원래 순위를 유지한다', async t => {
   t.mock.method(axios, 'get', async () => ({ data: `

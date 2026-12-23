@@ -1,6 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import { albumInfo, type ChartEntry, type ChartResult } from './chart';
+import { albumInfo, chartResult, joinArtists, type ArtistFilter, type ChartEntry, type ChartResult } from './chart';
 
 const HEADERS = {
   'User-Agent':
@@ -21,7 +21,7 @@ async function fetchMelonChart(url: string): Promise<ChartEntry[]> {
   $('.service_list_song tr.lst50, .service_list_song tr.lst100').each((i, el) => {
     const row = $(el);
     const title = row.find('.rank01 span a').first().text().trim();
-    const artist = row.find('.rank02 span a').first().text().trim();
+    const artist = joinArtists(row.find('.rank02 a').toArray().map(link => $(link).text()));
     if (title && artist) {
       chart.push({
         rank: i + 1,
@@ -35,15 +35,8 @@ async function fetchMelonChart(url: string): Promise<ChartEntry[]> {
   return chart;
 }
 
-export async function crawlMelon(artist: string): Promise<ChartResult[]> {
-  const results = await Promise.all(
-    MELON_CHARTS.map(async ({ name, url }) => {
-      const chart = await fetchMelonChart(url);
-      return {
-        chart_name: name,
-        artist_ranks: chart.filter((entry) => entry.artist === artist),
-      };
-    })
+export async function crawlMelon(artists?: ArtistFilter): Promise<ChartResult[]> {
+  return Promise.all(
+    MELON_CHARTS.map(async ({ name, url }) => chartResult(name, await fetchMelonChart(url), artists))
   );
-  return results;
 }
