@@ -10,7 +10,6 @@ const CRAWL_CRON = {
   path: '/api/crawl',
   schedule: '5 * * * *',
 };
-const VOTES_CRON = { path: '/api/crawl-votes', schedule: '*/10 * * * *' };
 
 function main() {
   const mode = process.argv[2];
@@ -23,8 +22,8 @@ function main() {
 
   if (mode === 'on') {
     const otherCrons = (config.crons || []).filter(cron =>
-      cron.path !== CRAWL_CRON.path && cron.path !== VOTES_CRON.path);
-    config.crons = [...otherCrons, CRAWL_CRON, VOTES_CRON];
+      cron.path !== CRAWL_CRON.path);
+    config.crons = [...otherCrons, CRAWL_CRON];
   } else {
     delete config.crons;
   }
