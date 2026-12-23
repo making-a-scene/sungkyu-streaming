@@ -42,7 +42,8 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 ## b.stage 투표 수집
 
 - `lib/votes.ts`의 네 투표 ID에 대해 전체 후보를 수집합니다.
-- `/api/crawl-votes`는 매시 00·10·20·30·40·50분(`*/10 * * * *`), 기존 `/api/crawl`은 매시 5분에 실행합니다.
+- 투표 종료로 `/api/crawl-votes` 크론은 제거했습니다. 수집·조회 코드와 관리자 화면은 유지합니다.
+  기존 `/api/crawl`은 매시 5분에 실행합니다. 투표 수집을 재개하려면 `*/10 * * * *` 크론을 별도로 등록하세요.
 - 기존 `REDIS_URL`을 사용합니다. `CRON_SECRET`이 설정되어 있으면 수집 요청에
   `Authorization: Bearer <CRON_SECRET>`이 필요합니다. Vercel 크론이 이 헤더를 전달합니다.
 - `votes:bstage:{투표ID}:latest`는 최신 JSON,
@@ -54,9 +55,9 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 - 수집할 때 30일 이전 이력을 삭제합니다. 최신값에는 TTL이 없습니다.
   수집 실패·득표수 비공개·후보 누락은 기존 값을 유지하고 오류 로그를 남깁니다.
   일부 투표만 실패하면 성공한 투표는 저장하되 수집 API는 HTTP 500과 투표별 결과를 반환합니다.
-- `npm run cron:on`은 차트·투표 크론을 모두 등록하고, `npm run cron:off`는 모든 크론을 제거합니다.
+- `npm run cron:on`은 차트 크론을 등록하고, `npm run cron:off`는 모든 크론을 제거합니다. 투표 크론은 자동으로 재등록하지 않습니다.
   변경한 설정은 배포 후 적용됩니다. 10분 주기 실행을 지원하는 배포 플랜이 필요합니다.
-- 투표 종료 후에도 최종 집계 변화를 수집합니다. 수집 중단은 크론 설정으로 관리합니다.
+- 투표 자동 수집은 중단된 상태이며, 크론 설정 변경은 배포 후 적용됩니다.
 
 조회 예시 (`pollId` 필수, 시간은 KST `YYYY-MM-DDTHH:mm`, 분은 `00`, `10`, `20`, `30`, `40`, `50`):
 

@@ -32,6 +32,7 @@
     "xlsx": "^0.18.5"
   },
   "scripts": {
+    "test:charts": "node --test scripts/test-charts.cjs",
     "test:tweets": "node --test scripts/test-tweet-formatter.cjs",
     "test:votes": "node --test scripts/test-votes.cjs",
     "start": "react-scripts start",

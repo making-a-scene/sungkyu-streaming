@@ -1,14 +1,10 @@
 import axios from 'axios';
+import { albumInfo, chartResult, joinArtists, type ArtistFilter, type ChartEntry, type ChartResult } from './chart';
 
-interface ChartEntry {
-  rank: number;
-  title: string;
-  artist: string;
-}
-
-interface ChartResult {
-  chart_name: string;
-  artist_ranks: ChartEntry[];
+interface VibeTrack {
+  trackTitle: string;
+  artists?: { artistName?: string }[];
+  album?: { albumTitle?: string; imageUrl?: string };
 }
 
 const HEADERS = {
@@ -25,25 +21,19 @@ const VIBE_CHARTS = [
 async function fetchVibeChart(url: string): Promise<ChartEntry[]> {
   const { data } = await axios.get(url, { headers: HEADERS });
 
-  const tracks = data.response.result.chart.items.tracks;
-  const chart: ChartEntry[] = tracks.map((item: any, i: number) => ({
+  const tracks: VibeTrack[] = data.response.result.chart.items.tracks;
+  const chart: ChartEntry[] = tracks.map((item, i) => ({
     rank: i + 1,
     title: item.trackTitle,
-    artist: item.artists[0].artistName,
+    artist: joinArtists(item.artists?.map(artist => artist?.artistName)),
+    ...albumInfo(item.album?.albumTitle, item.album?.imageUrl),
   }));
 
   return chart;
 }
 
-export async function crawlVibe(artist: string): Promise<ChartResult[]> {
-  const results = await Promise.all(
-      VIBE_CHARTS.map(async ({ name, url }) => {
-        const chart = await fetchVibeChart(url);
-        return {
-          chart_name: name,
-          artist_ranks: chart.filter((entry) => entry.artist === artist)
-        };
-      })
+export async function crawlVibe(artists?: ArtistFilter): Promise<ChartResult[]> {
+  return Promise.all(
+    VIBE_CHARTS.map(async ({ name, url }) => chartResult(name, await fetchVibeChart(url), artists))
   );
-  return results;
 }
