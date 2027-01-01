@@ -49,7 +49,6 @@ test.each([
   ['genie', '지니', 'guide-genie.png'],
   ['bugs', '벅스', 'guide-bugs.png'],
   ['flo', '플로', 'guide-flo.png'],
-  ['vibe', '바이브', 'guide-vibe.png'],
   ['dual-number', '듀얼 넘버', 'guide-number.png'],
   ['virtual-number', '안심번호', 'guide-virtual-number.png'],
 ])('opens the %s guide directly', (service, label, image) => {

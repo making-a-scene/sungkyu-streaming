@@ -24,11 +24,10 @@ const formats: [Platform, DeviceType[], string, string, boolean][] = [
     ['bugs', mobile, 'bugs3://app/tracks/lists?title=%EC%A0%84%EC%B2%B4%EB%93%A3%EA%B8%B0&miniplay=Y&track_ids=', '|', false],
     ['bugs', desktop, 'https://music.bugs.co.kr/newPlayer?trackId=', ',', false],
     ['flo', mobile, 'flomusic://play/track?ids=', ',', false],
-    ['vibe', mobile, 'vibe://listen?version=3&trackIds=', ',', true],
 ];
 
 test('곡별로 플랫폼 ID가 하나씩 있고 보관곡과 연주곡도 구분된다', () => {
-    const platforms: Platform[] = ['melon', 'genie', 'bugs', 'flo', 'vibe'];
+    const platforms: Platform[] = ['melon', 'genie', 'bugs', 'flo'];
     for (const platform of platforms) {
         const ids = Object.values(songs).map(song => song[platform]);
         for (const id of ids) expect(id).toMatch(/^\d+$/);
@@ -64,18 +63,17 @@ for (const [platform, devices, prefix, separator, grouped] of formats) {
     });
 }
 
-test.each(desktop)('%s에서는 플로와 바이브를 지원하지 않는다', device => {
+test.each(desktop)('%s에서는 플로를 지원하지 않는다', device => {
     expect(getStreamingLink('flo', device)).toBeNull();
-    expect(getStreamingLink('vibe', device)).toBeNull();
 });
 
 test('첫 곡이 아닌 ID가 반복되어도 그 직전까지 담고 새 그룹을 시작한다', () => {
-    const prefix = 'vibe://listen?version=3&trackIds=';
+    const prefix = 'melonapp://play?ctype=1&menuid=0&cid=';
     const { shine, climax, lately } = songs;
-    expect(getStreamingLink('vibe', 'ios', ['shine', 'climax', 'climax', 'lately', 'climax'])).toEqual([
-        prefix + [shine.vibe, climax.vibe].join(','),
-        prefix + [climax.vibe, lately.vibe].join(','),
-        prefix + climax.vibe,
+    expect(getStreamingLink('melon', 'android', ['shine', 'climax', 'climax', 'lately', 'climax'])).toEqual([
+        prefix + [shine.melon, climax.melon].join(','),
+        prefix + [climax.melon, lately.melon].join(','),
+        prefix + climax.melon,
     ]);
-    expect(getStreamingLink('vibe', 'ios', [])).toEqual([]);
+    expect(getStreamingLink('melon', 'android', [])).toEqual([]);
 });
