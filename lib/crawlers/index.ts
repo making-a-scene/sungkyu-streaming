@@ -2,7 +2,6 @@ import { crawlMelon } from './melon';
 import { crawlGenie } from './genie';
 import { crawlBugs } from './bugs';
 import { crawlFlo } from './flo';
-import { crawlVibe } from './vibe';
 import { crawlYouTube, type YouTubeVideo } from './youtube';
 import type { ArtistFilter, ChartResult } from './chart';
 
@@ -32,7 +31,6 @@ export async function crawlAll(artists?: ArtistFilter): Promise<CrawlData> {
       crawlGenie(artists),
       crawlBugs(artists),
       crawlFlo(artists),
-      crawlVibe(artists),
     ]),
     crawlYouTube().catch(() => [] as YouTubeVideo[]),
   ]);

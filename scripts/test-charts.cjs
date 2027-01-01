@@ -14,7 +14,6 @@ const { crawlMelon } = require('../lib/crawlers/melon.ts');
 const { crawlGenie } = require('../lib/crawlers/genie.ts');
 const { crawlBugs } = require('../lib/crawlers/bugs.ts');
 const { crawlFlo } = require('../lib/crawlers/flo.ts');
-const { crawlVibe } = require('../lib/crawlers/vibe.ts');
 const { crawlAll } = require('../lib/crawlers/index.ts');
 
 const artist = '김성규';
@@ -47,22 +46,21 @@ test('기본 수집은 공동 가수 전체에서 김성규 또는 인피니트�
   const trackList = rows.map(({ title, names }) => ({
     name: title, artistList: names.map(name => ({ name })),
   }));
-  const tracks = rows.map(({ title, names }) => ({
-    trackTitle: title, artists: names.map(artistName => ({ artistName })),
-  }));
-  t.mock.method(axios, 'get', async url => {
+  const request = t.mock.method(axios, 'get', async url => {
     if (url.includes('melon.com')) return { data: `<table class="service_list_song">${melon}</table>` };
     if (url.includes('genie.co.kr')) {
       return { data: url.endsWith('pg=1') ? `<table class="list-wrap">${genie}</table>` : '' };
     }
     if (url.includes('bugs.co.kr')) return { data: `<table>${bugs}</table>` };
     if (url.includes('music-flo.com')) return { data: { data: { trackList } } };
-    if (url.includes('naver.com')) return { data: { response: { result: { chart: { items: { tracks } } } } } };
     return { data: { items: [] } };
   });
 
   const { charts } = await crawlAll();
-  assert.equal(charts.length, 8);
+  assert.deepEqual(charts.map(chart => chart.chart_name), [
+    '멜론 TOP 100', '멜론 HOT 100(30일)', '멜론 HOT 100(100일)', '지니 TOP 200', '벅스', '플로',
+  ]);
+  assert.equal(request.mock.calls.some(({ arguments: [url] }) => new URL(url).hostname === 'apis.naver.com'), false);
   for (const chart of charts) {
     const separator = chart.chart_name.startsWith('지니') ? ' & ' : ', ';
     assert.deepEqual(
@@ -131,18 +129,4 @@ test('플로는 140px 표지를 우선하고 없으면 다른 크기를 사용�
   assert.equal(third.albumArt, undefined);
   assert.equal(fourth.albumName, '2023 S/S Collection');
   assert.equal(fourth.albumArt, undefined);
-});
-
-test('바이브 두 차트에서 아티스트 이미지와 앨범 표지를 구분한다', async t => {
-  const tracks = [{
-    trackTitle: 'Kontrol',
-    artists: [{ artistName: artist, imageUrl: 'https://example.com/artist.jpg' }],
-    album: { albumTitle: '27', imageUrl: albumArt },
-  }];
-  t.mock.method(axios, 'get', async () => ({
-    data: { response: { result: { chart: { items: { tracks } } } } },
-  }));
-  const charts = await crawlVibe(artist);
-  assert.equal(charts.length, 2);
-  for (const chart of charts) assert.deepEqual(chart.artist_ranks, [{ ...song, rank: 1 }]);
 });

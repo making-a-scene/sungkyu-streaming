@@ -19,10 +19,10 @@ test('같은 그룹이 반복돼도 순서대로 진행하고 다시 열면 초�
     // jsdom에는 네이티브 다이얼로그 메서드가 없다.
     dialog.showModal = () => dialog.setAttribute('open', '');
     dialog.close = () => dialog.removeAttribute('open');
-    const button = screen.getByRole('button', { name: '바이브' });
+    const button = screen.getByRole('button', { name: '멜론' });
     fireEvent.click(button);
 
-    expect(dialog).toHaveAccessibleName('바이브 원클릭 스밍리스트');
+    expect(dialog).toHaveAccessibleName('멜론 원클릭 스밍리스트');
     expect(dialog).toHaveTextContent('1번부터 2번까지 순서대로 모두 눌러 주세요.');
     const links = within(dialog).getAllByRole('link');
     expect(links).toHaveLength(2);

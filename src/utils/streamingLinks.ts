@@ -30,7 +30,7 @@ export function getStreamingLink(
     order: readonly SongKey[] = playlist,
 ): string | string[] | null {
     const desktop = device === 'windows' || device === 'mac';
-    if (desktop && (platform === 'flo' || platform === 'vibe')) return null;
+    if (desktop && platform === 'flo') return null;
 
     const ids = order.map(key => songs[key][platform]);
     // 한 곡이라도 ID가 빠지면 해당 플랫폼의 불완전한 목록을 열지 않는다.
@@ -55,7 +55,5 @@ export function getStreamingLink(
                 : `bugs3://app/tracks/lists?title=%EC%A0%84%EC%B2%B4%EB%93%A3%EA%B8%B0&miniplay=Y&track_ids=${ids.join('|')}`;
         case 'flo':
             return `flomusic://play/track?ids=${ids.join(',')}`;
-        case 'vibe':
-            return groupedLinks('vibe://listen?version=3&trackIds=', ids);
     }
 }
