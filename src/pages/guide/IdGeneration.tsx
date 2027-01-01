@@ -7,14 +7,13 @@ import Footer from "../../components/Footer";
 import TabView from "../../components/TabView";
 import GuideMenu from "../../components/GuideMenu";
 
-const tabs = ["멜론", "지니", "벅스", "플로", "바이브", "듀얼 넘버", "안심번호"];
-const servicePaths = ["melon", "genie", "bugs", "flo", "vibe", "dual-number", "virtual-number"];
+const tabs = ["멜론", "지니", "벅스", "플로", "듀얼 넘버", "안심번호"];
+const servicePaths = ["melon", "genie", "bugs", "flo", "dual-number", "virtual-number"];
 const signupLinks: Record<string, string> = {
   melon: "https://accounts.melon.com/join/choice?cpId=WP10",
   genie: "https://member.genie.co.kr/account/create/agree?svc=W",
   bugs: "https://secure.bugs.co.kr/member/join/memberMain",
   flo: "https://www.music-flo.com/member/signup",
-  vibe: "https://nid.naver.com/user2/V2Join.nhn",
 };
 
 const IdGeneration = () => {
@@ -103,19 +102,12 @@ const IdGeneration = () => {
         )}
         {selectedTab === 4 && (
           <img
-            src={process.env.PUBLIC_URL + "/guide-vibe.png"}
-            alt="guide"
-            style={{ width: "100%", maxWidth: "880px", display: "block" }}
-          />
-        )}
-        {selectedTab === 5 && (
-          <img
             src={process.env.PUBLIC_URL + "/guide-number.png"}
             alt="guide"
             style={{ width: "100%", maxWidth: "880px", display: "block" }}
           />
         )}
-        {selectedTab === 6 && (
+        {selectedTab === 5 && (
           <img
             src={process.env.PUBLIC_URL + "/guide-virtual-number.png"}
             alt="guide"
