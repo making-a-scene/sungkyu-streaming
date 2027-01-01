@@ -9,7 +9,7 @@ interface CrawlData {
     charts: ChartResult[];
 }
 
-type FilterType = 'all' | 'melon' | 'genie' | 'bugs' | 'flo' | 'vibe';
+type FilterType = 'all' | 'melon' | 'genie' | 'bugs' | 'flo';
 
 const FILTERS: { label: string; value: FilterType }[] = [
     { label: '전체', value: 'all' },
@@ -17,7 +17,6 @@ const FILTERS: { label: string; value: FilterType }[] = [
     { label: '지니', value: 'genie' },
     { label: '벅스', value: 'bugs' },
     { label: '플로', value: 'flo' },
-    { label: '바이브', value: 'vibe' },
 ];
 
 const PLATFORM_KEYWORDS: [string, FilterType][] = [
@@ -25,7 +24,6 @@ const PLATFORM_KEYWORDS: [string, FilterType][] = [
     ['지니', 'genie'],
     ['벅스', 'bugs'],
     ['플로', 'flo'],
-    ['바이브', 'vibe'],
 ];
 
 function getPlatform(chartName: string): FilterType {
@@ -82,8 +80,9 @@ const MusicChartView: React.FC = () => {
     if (loading || !chartData) return null;
 
     const filteredCharts = chartData.charts.filter(chart => {
-        if (filter === 'all') return true;
-        return getPlatform(chart.chart_name) === filter;
+        // 크롤러 변경 전에 저장된 스냅샷에도 바이브 차트가 포함될 수 있다.
+        if (chart.chart_name.startsWith('바이브')) return false;
+        return filter === 'all' || getPlatform(chart.chart_name) === filter;
     });
 
     const findPrevSongs = (chartName: string): ChartEntry[] | undefined => {

@@ -5,7 +5,7 @@ import Footer from "../../components/Footer";
 import TabView from "../../components/TabView";
 
 const Streaming = () => {
-    const tabs = ['멜론', '멜론 뮤직웨이브', '지니', '벅스', '플로', '바이브'];
+    const tabs = ['멜론', '멜론 뮤직웨이브', '지니', '벅스', '플로'];
     const [selectedTab, setSelectedTab] = useState(0);
 
     return (
@@ -30,9 +30,6 @@ const Streaming = () => {
                 )}
                 {selectedTab === 4 && (
                     <img src={process.env.PUBLIC_URL + '/flo-streaming-guide.png'} alt="guide" style={{ width: '100%', maxWidth: '880px', display: 'block' }} />
-                )}
-                {selectedTab === 5 && (
-                    <img src={process.env.PUBLIC_URL + '/vibe-streaming-guide.png'} alt="guide" style={{ width: '100%', maxWidth: '880px', display: 'block' }} />
                 )}
             </main>
             <Footer />
